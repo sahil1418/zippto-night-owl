@@ -44,5 +44,5 @@ def page(title, body, cls=""):
     css = (ROOT / "reports" / "style.css").read_text(encoding="utf-8")
     font = base64.b64encode((ROOT / "assets" / "SourceSans-VF.woff2").read_bytes()).decode()
     parts = re.split(r"(<svg.*?</svg>)", body, flags=re.S)          # keep each amount on one line, outside the charts
-    body = "".join(p if p.startswith("<svg") else re.sub(r"[−+]?₹[\d,.]*\d( lakh| crore)?", lambda m: f'<span class="nb">{m[0]}</span>', p) for p in parts)
+    body = "".join(p if p.startswith("<svg") else re.sub(r"[−+]?₹[\d,.]*\d( lakh| crore)?", lambda m: f'<bdi class="nb">{m[0]}</bdi>', p) for p in parts)
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title><style>{css.replace("FONT", "data:font/woff2;base64," + font)}</style></head><body class="{cls}">{body}</body></html>'

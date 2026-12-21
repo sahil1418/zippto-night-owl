@@ -88,7 +88,7 @@ python reports/build.py                        # needs Chrome, Edge or: playwrig
 python -m pytest -n auto
 ```
 
-The pipeline takes under a minute and gives identical files each time.
+The pipeline takes about a minute and gives identical files each time. The full test run takes about three minutes on a laptop.
 
 ## Tests
 
