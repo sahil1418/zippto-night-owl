@@ -1,0 +1,44 @@
+number,question,answer,method,sql
+1,"Delivered orders after cleaning, all 16 weeks","316,981","Status DELIVERED, one row per order after normalising, test orders removed.","SELECT count(*) AS delivered_orders
+FROM orders;"
+2,"Net GMV by city since launch, ranked (INR)","Bengaluru ₹32,123,771.74; Mumbai ₹29,164,027.49; Gurugram ₹17,017,372.66; Hyderabad ₹16,815,852.52",GMV minus refunds linked by order id; city taken from the store.,"SELECT city, sum(net_gmv) AS net_gmv
+FROM post
+GROUP BY city
+ORDER BY net_gmv DESC;"
+3,Night share of orders since launch (%),16.89%,Orders placed 00:00 to 03:59 IST divided by all orders since launch.,"SELECT 100.0 * avg((band = 'Night')::INT) AS night_share_pct
+FROM post;"
+4,Average order value since launch (INR),Night ₹475.08; Day ₹575.30,Sum of GMV over count of orders. GMV is before discount and before refunds.,"SELECT band, avg(gmv) AS aov
+FROM post
+GROUP BY band ORDER BY band DESC;"
+5,Delivered within the promised minutes since launch (%),Night 80.31%; Day 66.58%,delivered_minutes <= promised_minutes. The promise is 15 minutes at night and 10 by day.,"SELECT band, 100.0 * avg(on_time::INT) AS on_time_pct
+FROM post
+GROUP BY band ORDER BY band DESC;"
+6,"Contribution margin per order since launch, all store-nights included (INR)",Night −₹21.52; Day ₹97.17,22% of (GMV - discount) + fee - rider - ₹7 packaging - store cost. All 896 store-nights are charged.,"SELECT band, sum(cm) / sum(qty) AS cm_per_order
+FROM ledger
+GROUP BY band ORDER BY band DESC;"
+7,City with the most negative contribution margin per night order (INR),Hyderabad −₹52.14,"Same formula by city, lowest value.","SELECT city, sum(cm) / sum(qty) AS cm_per_night_order
+FROM ledger
+WHERE band = 'Night'
+GROUP BY city ORDER BY cm_per_night_order
+LIMIT 1;"
+8,Night repeat rate: buyers with 2+ night orders since launch (%),85.72%,Buyers with two or more night orders over buyers with at least one.,"SELECT 100.0 * avg((n >= 2)::INT) AS repeat_pct
+FROM (SELECT customer_id, count(*) AS n
+      FROM post WHERE band = 'Night' GROUP BY customer_id);"
+9,Refunded GMV as a share of GMV since launch (%),Night 2.72%; Day 1.81%,"Refund counted in the band of the original order, not of the refund row.","SELECT band, 100.0 * sum(refund) / sum(gmv) AS refund_pct
+FROM post
+GROUP BY band ORDER BY band DESC;"
+10,Duplicate order rows removed,"3,702","Raw rows minus unique events. 1,133 are byte-identical; 2,569 match only after time and city are normalised.",SELECT (SELECT count(*) FROM src) - (SELECT count(*) FROM events) AS duplicate_rows;
+11,Raw rows stamped in UTC,"102,224",Timestamps ending in Z; all come from legacy_pos.,"SELECT count(*) AS utc_rows
+FROM src
+WHERE ends_with(created_at, 'Z');"
+12,"Night orders per ASSIGNED user since launch, and relative lift (%)",Free delivery 0.746706; control 0.650129; lift 14.85%,"Denominator is every assigned customer (21,098 free, 20,902 paid), including those with no order.","WITH rates AS (
+  SELECT u.experiment_group,
+         count(p.order_id) * 1.0 / count(DISTINCT u.customer_id) AS per_user
+  FROM users u
+  LEFT JOIN post p ON p.customer_id = u.customer_id AND p.band = 'Night'
+  GROUP BY u.experiment_group
+)
+SELECT max(per_user) FILTER (WHERE experiment_group = 'free_delivery') AS free_delivery,
+       max(per_user) FILTER (WHERE experiment_group = 'control')       AS control,
+       100.0 * (free_delivery / control - 1)                           AS lift_pct
+FROM rates;"

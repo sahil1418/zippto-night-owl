@@ -1,0 +1,10 @@
+check,control,treatment,smd,p,method,p_holm
+Sample ratio (50:50),20902,21098,,0.33887924,Chi-square goodness of fit,1
+City mix,,,,0.49248948,Chi-square independence,1
+Pre-launch orders per user,3.4141231,3.4075742,-0.0021494678,0.82568032,Welch,1
+Pre-launch GMV per user,1972.9106,1961.7794,-0.0060737283,0.53371972,Welch,1
+Pre-launch AOV,577.86746,575.71144,,0.13790133,Delta method,0.82740796
+Pre-launch refund rate,0.017505677,0.01860073,,0.090005262,Delta method,0.63003683
+Pre-launch contribution per user,333.56923,331.39822,-0.0068232693,0.48446667,Welch,1
+Account age in days,256.5688,253.61717,-0.025549931,0.0088438765,Welch,0.079594889
+All of the above jointly,,,,0.044798873,"F-test, assignment regressed on covariates",0.35839098

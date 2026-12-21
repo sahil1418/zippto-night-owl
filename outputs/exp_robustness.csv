@@ -1,0 +1,6 @@
+method,why,orders,orders_lo,orders_hi,cm,cm_lo,cm_hi
+"User means, Welch interval (published)","42,000 independent users; the mean is close to normal",0.096576675,0.066960879,0.12619247,-12.477387,-14.155396,-10.799377
+"User bootstrap, 4,000 draws",No normality assumption,0.096576675,0.064879106,0.12933242,-12.477387,-14.22351,-10.794528
+"Regression adjusted, robust errors",Absorbs the small account-age imbalance,0.096782228,0.067157975,0.12640648,-12.478031,-14.156343,-10.79972
+CUPED on pre-launch orders,"Correlation is 0.008, so it cannot reduce variance here",0.09660404,0.06698925,0.12621883,-12.476016,-14.153982,-10.79805
+Heaviest 1% of buyers capped at 8 orders,Checks that a few extreme users do not drive it,0.095687671,0.066242575,0.12513277,-12.48251,-14.152378,-10.812643

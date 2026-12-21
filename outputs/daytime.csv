@@ -1,0 +1,8 @@
+method,question,estimate,lo,hi,p,unit,base,weakness
+Raw comparison after launch,Do night buyers order more by day than others?,0.0018136388,-0.06943694,0.073064218,0.96021032,day orders per user,3.4373032,Buyers choose to buy: self-selection
+Difference-in-differences,Did night buyers' own daytime ordering change more?,-0.053005611,-0.11406809,0.0080568704,0.088875945,day orders per user,,Groups are defined by post-launch behaviour
+Placebo: same test before launch,Were the two groups already drifting apart?,0.0059997237,-0.037300364,0.049299811,0.78594845,day orders per user,,"Tests only the pre-trend, not later shocks"
+Randomised waiver effect,Does free night delivery change daytime orders?,0.032629885,-0.025975857,0.091235628,0.27516377,day orders per user,3.4212994,"Answers for the fee, not for night opening"
+"Same buyer, night-order dates vs other dates",Does a night order replace that day's order?,0.0013710083,-0.0017016916,0.0044437082,0.38183701,day orders per date,0.061334915,Misses shifts of several days
+Night stores vs day-only stores,Did daytime volume fall where night opened?,0.0053741769,-0.01028972,0.021038074,0.50129703,log day orders per day,,"Customers use several stores, so day-only stores are not a clean control"
+"Total daytime orders, before vs after launch",Did the launch dent daytime volume overall?,20.142857,6.5693881,33.716326,0.0036309533,day orders per day,2558.125,No untouched city to rule out other changes
