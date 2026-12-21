@@ -1,0 +1,12 @@
+option,result,orders,stores,basis,result_Bengaluru,result_Mumbai,result_Gurugram,result_Hyderabad
+"As run: half free, 16 stores",-631513.43,29343,16,Observed,,,,
+"Free for everyone, 16 stores",-900710.49,31365.707,16,Modelled from the experiment,-111116.34,-166497.94,-319336.67,-303759.54
+"₹25 for everyone, 16 stores",-368028.92,27308.962,16,Modelled from the experiment,75430.204,-6085.7459,-226502.28,-210871.1
+"₹25, two stores each in Gurugram and Hyderabad, 10% of their orders lost",87868.421,26355.353,12,Modelled; the 10% is an assumption,75430.204,-6085.7459,2227.9522,16296.011
+"Same plan, no orders lost",147171.08,27308.962,12,Modelled; upper case,75430.204,-6085.7459,31097.725,46728.901
+"Same plan, 20% of their orders lost",28565.759,25401.743,12,Modelled; stress case,75430.204,-6085.7459,-26641.82,-14136.879
+"Plan plus Mumbai at three stores, 10% of its orders lost",165757,25533.304,11,"Modelled; second step, only after the paid test",75430.204,71802.829,2227.9522,16296.011
+"₹25, night closed in Gurugram and Hyderabad",69344.458,17772.871,8,Modelled,75430.204,-6085.7459,0,0
+Close night everywhere,0,0,0,Zero by construction if store cost stops,0,0,0,0
+"₹35 for everyone, 16 stores",-211750.73,25686.263,16,Extrapolated beyond the tested fee,130182.74,40982.979,-199198.57,-183717.87
+"₹49 for everyone, 16 stores",-47483.92,23414.486,16,Extrapolated beyond the tested fee,187764.85,90466.888,-170410.24,-155305.42

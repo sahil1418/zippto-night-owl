@@ -1,0 +1,5 @@
+city,customers,night_stores,customers_per_store,paid_orders_per_customer,paid_orders_per_store_night,customers_needed_per_store,order_rate_p
+Bengaluru,14374,4,3593.5,0.66455963,42.644554,3134.5691,0.65392678
+Mumbai,12641,4,3160.25,0.65030381,36.698618,3198.0264,0.65392678
+Gurugram,7527,4,1881.75,0.62796209,21.101208,3358.1061,0.65392678
+Hyderabad,7458,4,1864.5,0.64486733,21.470627,3156.4219,0.65392678

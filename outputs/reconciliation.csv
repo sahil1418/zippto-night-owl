@@ -1,0 +1,14 @@
+check,value,expected,pass
+Delivered orders: SQL = pandas,316981,316981,True
+Orders since launch: SQL = pandas,173726,173726,True
+Unique events: SQL = pandas,336547,336547,True
+One row per order id,336547,336547,True
+Every refund found its parent,10005,10005,True
+Refund rupees attached = refund rupees recorded,3374553.45,3374553.45,True
+Store-nights in calendar = 16 stores x 56 nights,896,896,True
+"Store cost in ledger = 896 x ₹2,300",2060800,2060800,True
+Orders in ledger = orders since launch,173726,173726,True
+Ledger margin = order margin - store cost,13398800.33,13398800.33,True
+Night CM per order: SQL = pandas,-21.521775,-21.521775,True
+Assigned customers,42000,42000,True
+Night fee matches assignment,0,0,True

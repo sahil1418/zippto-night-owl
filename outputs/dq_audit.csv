@@ -1,0 +1,26 @@
+issue,detection,rows_affected,before,after,resolution,impact
+Mixed UTC and IST timestamps,created_at ends in Z (always source_system = legacy_pos),102224,340249,340249,Add 5h30m to Z rows; leave app rows alone,"17,710 rows change day/night band and 201 cross the launch date if ignored"
+City spelling variants,Raw city differs from the store's city,102359,13 spellings,4 cities,Take city from store_id,"City ranking would split across aliases such as BLR, Bombay and Gurgaon"
+"Duplicates, byte-identical",All 15 raw columns equal,1133,340249,339116,Keep one copy,The easy third of the problem
+"Duplicates, hidden by format","Same order_id, different timestamp format or city spelling",2569,339116,336547,"Normalise time and city first, then de-duplicate",A plain DISTINCT on raw rows leaves these in the totals
+Conflicting copies of one order,"Same order_id, any business field differs after normalising",0,336547,336547,None needed,Safe to keep either copy
+Same order under two ids,"Same customer, store, amount, second and status",0,336547,336547,None needed,No hidden double billing
+Test orders,is_test = true,900,336547,335647,Remove,None of them has a customer record; this caused a false integrity alarm in the first build
+Cancelled orders,status = CANCELLED,8661,335647,326986,Remove,Carry basket value but were never delivered
+Refund rows,"status = REFUNDED, negative GMV",10005,326986,316981,Attach to parent as a refund amount,Counting them as orders would inflate volume by 3.2%
+Refunds dated after the order,Refund timestamp minus order timestamp,10005,316981,316981,Use the parent order's hour and city,"Every refund is booked exactly 6 hours later, so refunds of evening orders land after midnight and inflate the night rate"
+Orphan refunds,No parent order,0,316981,316981,None needed,Net GMV is complete
+Repeat refunds on one order,Parent id appears twice,0,316981,316981,None needed,No double deduction
+Refund larger than the order,Refund > parent GMV,0,316981,316981,None needed,Refunds range from 20% to 100% of the order
+Missing delivery time,delivered_minutes is null on a delivered order,0,316981,316981,None needed,Nulls occur only on cancelled and refund rows
+Implausible delivery time,Delivered in under 3 or over 60 minutes,0,316981,316981,None needed,Range is 4 to 27 minutes
+Two different promises,"promised_minutes by band: 10 by day, 15 at night",29343,316981,316981,Keep for Q5; also report on a common 10-minute promise,"On a 10-minute promise night on-time is 28.4%, not 80.3%"
+Invalid delivery fee,"Fee other than ₹15 day, ₹25 control night, ₹0 free-delivery night",0,173726,173726,None needed,Treatment was applied exactly as assigned
+Invalid discount,"Promo without discount, or not 15% capped at ₹75",0,316981,316981,None needed,Recorded discounts follow one rule
+Unknown store or rider,Key missing from its dimension,0,316981,316981,None needed,Joins lose nothing
+City mismatch across keys,Store city differs from the customer's or rider's city,0,316981,316981,None needed,City totals agree whichever key is used
+Night orders at closed stores,Night order at a store with night_enabled = false,0,173726,173726,None needed,Store cost lands on the right 16 stores
+Orders before sign-up,Order earlier than signup_date,0,316981,316981,None needed,No impossible histories
+Night orders before launch,Hour < 4 before 28 Sep,0,316981,316981,None needed,"Confirms the timezone fix: read naively there would be 3,438"
+Experiment assignment,Customers with zero or several assignments,0,42000,42000,None needed,"All 42,000 customers have exactly one arm"
+Extreme baskets,"GMV above ₹1,647 (Q3 + 3 × IQR)",1625,316981,316981,Keep,"Hold 1.7% of GMV; plausible large baskets, not errors"

@@ -1,0 +1,33 @@
+@font-face { font-family: "Source Sans"; src: url("FONT") format("woff2"); font-weight: 200 900; }
+@page { size: A4; margin: 15mm 17mm 16mm; }
+* { box-sizing: border-box; }
+html { font: 400 10.2pt/1.42 "Source Sans", "Segoe UI", sans-serif; color: #17212B; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+svg text { font-family: "Source Sans", "Segoe UI", sans-serif; }
+h1 { font-size: 23pt; line-height: 1.14; font-weight: 700; margin: 0 0 6pt; letter-spacing: -.01em; }
+h2 { font-size: 15pt; line-height: 1.2; font-weight: 700; margin: 15pt 0 4pt; break-after: avoid; }
+h3 { font-size: 11pt; font-weight: 650; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 7pt; padding-left: 14pt; } li { margin-bottom: 2.5pt; }
+a { color: #1F5FBF; }
+.by { color: #5A6876; font-size: 9.4pt; margin-bottom: 11pt; }
+.lede { font-size: 12pt; line-height: 1.42; margin-bottom: 9pt; }
+.note { color: #5A6876; font-size: 9pt; line-height: 1.4; margin: 2pt 0 8pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9.1pt; line-height: 1.32; margin: 4pt 0 7pt; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 650; border-bottom: 1.2pt solid #40566E; padding: 3pt 6pt 3pt 0; vertical-align: bottom; }
+td { border-bottom: .5pt solid #D9DFE6; padding: 2.8pt 6pt 2.8pt 0; vertical-align: top; }
+tr { break-inside: avoid; } table.small { break-inside: avoid; } thead { display: table-header-group; }
+.r { text-align: right; padding-right: 8pt; } td:last-child, th:last-child { padding-right: 0; }
+tr.hi td { background: #F0F3F7; font-weight: 600; }
+.nb { white-space: nowrap; } .neg { color: #A92C2C; }
+.box { background: #F0F3F7; padding: 9pt 11pt 5pt; margin: 0 0 9pt; border-radius: 3pt; break-inside: avoid; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.2pt solid #40566E; border-bottom: .5pt solid #D9DFE6; margin: 4pt 0 10pt; }
+.stats div { padding: 6pt 8pt 6pt 0; } .stats b { display: block; font-size: 15.5pt; line-height: 1.2; font-weight: 650; } .stats span { font-size: 8.9pt; color: #5A6876; line-height: 1.3; display: block; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 15pt; }
+figure { margin: 5pt 0 7pt; break-inside: avoid; } figcaption { font-weight: 650; font-size: 10.4pt; margin-bottom: 3pt; }
+.keep { break-inside: avoid; } .page { break-before: page; }
+pre { font: 400 7.6pt/1.35 Consolas, "DejaVu Sans Mono", monospace; background: #F5F7F9; padding: 5pt 7pt; margin: 2pt 0 5pt; white-space: pre-wrap; border-radius: 2pt; }
+.qa { break-inside: avoid; margin-bottom: 7pt; font-size: 9.3pt; } .qa p { margin: 0 0 2pt; }
+.contents { columns: 2; font-size: 9.3pt; column-gap: 20pt; margin: 0; padding-left: 14pt; }
+.memo { font-size: 9.9pt; line-height: 1.38; } .memo h1 { font-size: 18.5pt; margin-bottom: 4pt; } .memo h2 { font-size: 11.6pt; margin: 8.5pt 0 2.5pt; } .memo p { margin-bottom: 4pt; } .memo li { margin-bottom: 1.6pt; } .memo ol, .memo ul { margin-bottom: 3pt; }
+.memo table { font-size: 9pt; margin: 2pt 0 3pt; } .memo td { padding-top: 2pt; padding-bottom: 2pt; } .memo .meta { color: #5A6876; font-size: 9.2pt; border-bottom: .5pt solid #D9DFE6; padding-bottom: 5pt; margin-bottom: 7pt; }

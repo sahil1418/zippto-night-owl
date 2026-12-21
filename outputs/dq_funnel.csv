@@ -1,0 +1,7 @@
+step,rows,removed
+Raw rows,340249,0
+Unique events,336547,3702
+Without test orders,335647,900
+Without cancellations,326986,8661
+Delivered orders,316981,10005
+Since launch,173726,143255

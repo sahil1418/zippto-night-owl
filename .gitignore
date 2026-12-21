@@ -1,6 +1,12 @@
-raw
-source.zip
-*.db*
-__pycache__/
-.venv/
+# raw customer-level data never leaves the machine that builds it
+data/
+raw/
 *.parquet
+*.db*
+*.duckdb
+# local
+__pycache__/
+.pytest_cache/
+.venv/
+.streamlit/secrets.toml
+.env

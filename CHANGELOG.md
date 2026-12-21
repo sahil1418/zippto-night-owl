@@ -1,0 +1,30 @@
+# Changelog
+
+## 2.0 · 22 December 2026
+
+The twelve submitted answers are unchanged. Their explanation, evidence and presentation are not.
+
+### Corrected
+- The memo said the offer's lift fell "to roughly zero". That was week 8 alone. Weeks 5 to 8 still average +7.5%; only weeks 7 and 8 together cannot be told apart from zero.
+- On-time rates now say that the promises differ: 15 minutes at night, 10 by day.
+
+### Added
+- **Decision:** a costed plan (₹25 for all, two stores each in Gurugram and Hyderabad), its break-even points and a rule for stopping.
+- **Economics:** full bridge from basket to contribution, break-even for every city by five levers, customers needed per store, stricter accounting views, avoidable cost, late-hour closing.
+- **Experiment:** balance checks, 14 outcomes with intervals and corrected p-values, five estimation methods, city effects, detectable effect sizes, limits and follow-up designs.
+- **Habit:** no-habit model, reorder odds by order number, cohorts, time to second order.
+- **Daytime:** seven comparisons, including a before-launch placebo.
+- **Forecast:** ten methods back-tested, 80% and 95% ranges, city level, and the result without the offer.
+- **Dashboard:** seven pages, store and hour drill-down, scenario simulator, downloads, phone layout.
+- **Ask the data:** follow-ups, comparisons, scenarios, sources, and refusals instead of guesses.
+- **Data quality:** 25 checks, the cost of each mistake, and 13 reconciliations that stop the build.
+- **Tests:** the SQL model by hand, raw-data recalculation, 11,340 filter combinations, all pages, both PDFs, privacy scan. Automated run on GitHub.
+
+### Changed
+- `model.sql` and `answers.sql` moved to `sql/`; analysis code to `src/nightowl/`; tables to `outputs/`.
+- The report and the one-page memo were rewritten.
+- `Night-Owl.pdf`, `CFO-Memo.pdf`, `ANSWERS.md` and `app.py` keep their old locations, so existing links work.
+
+## 1.0
+
+First submission: twelve answers, report, memo and dashboard.
