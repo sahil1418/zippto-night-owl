@@ -1,0 +1,21 @@
+check,rows_or_value
+raw,340249
+city changes,102359
+UTC shifted across band,17710
+exact copies,1133
+unique events,336547
+tests,900
+cancelled ex tests,8661
+refunds matched,10005
+delivered,316981
+post,173726
+enabled nights,896
+idle nights,0
+fixed cost,2060800
+conflicts,0
+bad source,0
+bad city or joins,0
+bad timing,0
+bad assignment,0
+fee exceptions,0
+invalid refunds,0

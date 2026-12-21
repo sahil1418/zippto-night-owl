@@ -1,0 +1,6 @@
+raw
+source.zip
+*.db*
+__pycache__/
+.venv/
+*.parquet
