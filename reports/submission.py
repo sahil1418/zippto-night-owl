@@ -141,6 +141,18 @@ def customers():
 """
 
 
+def risk():
+    r = out("plan_risk")
+    g = r.pivot(index="orders_lost", columns="cost_stops", values="result")
+    need = r.groupby("orders_lost").needed_for_profit.first()
+    rows = [[f"{100 * x:.0f}% of orders lost", *[inr(g[a][x], 0) for a in (1.0, .9, .8, .7)], f"{100 * need[x]:.0f}%"] for x in g.index]
+    if not (r.result > r.four_stores).all():
+        raise SystemExit("The text says the plan beats four stores in every case; it no longer does")
+    return f"""<div class="keep page"><h2 style="margin-top:0">What if both risks happen together?</h2>
+{tab(["Eight-week result of the plan", "All store cost stops", "90% stops", "80% stops", "70% stops", "Needed to break even"], rows, right=(1, 2, 3, 4, 5), hi=2, widths=["25%", "17%", "13%", "13%", "13%", "19%"])}
+<p><b>The saving is safer than the profit.</b> All {len(r)} cases beat keeping four stores at ₹25 ({money(r.four_stores[0])}), but only {(r.result > 0).sum()} make a profit. The ranges are assumptions, not measurements.</p></div>"""
+
+
 def action():
     lad = out("scenario_ladder").set_index("option")
     h, fc = out("daily_night_orders"), out("fc_daily")
@@ -151,10 +163,11 @@ def action():
 {tab(["Eight weeks", "Orders", "Stores", "Night result", "Basis"], rows, right=(1, 2, 3), hi=3, widths=["42%", "10%", "8%", "14%", "26%"])}
 <ol>
 <li><b>Charge ₹25 on every night order.</b> This is firm: it rests on the randomised test and saves {money(M['paid_gain'])} per eight weeks.</li>
-<li><b>Run two night stores instead of four in Gurugram and in Hyderabad, as a trial.</b> This is a judgement, because no store was closed in the data. It stops paying if Gurugram loses more than {M['spare_Gurugram']:.0f}% of its orders or Hyderabad more than {M['spare_Hyderabad']:.0f}%, or if less than {M['plan_avoidable_needed']:.0f}% of a closed store’s ₹2,300 really stops.</li>
+<li><b>Run two night stores instead of four in Gurugram and in Hyderabad, as a trial.</b> This is a judgement, because no store was closed in the data. It stops paying if Gurugram loses more than {M['spare_Gurugram']:.0f}% of its orders or Hyderabad more than {M['spare_Hyderabad']:.0f}%, or if less than {M['plan_avoidable_needed']:.0f}% of a closed store’s ₹2,300 really stops. The next table takes both risks together.</li>
 <li><b>Keep Bengaluru, test Mumbai for four weeks, open nowhere new.</b> Close night service in a city that stays under {M['paid_breakeven_orders']:.0f} paid orders per store-night.</li>
 </ol>
-<h2 class="page" style="margin-top:0">What happens next if nothing changes?</h2>
+{risk()}
+<h2>What happens next if nothing changes?</h2>
 <p>Expect about {n(M['fc_total'])} night orders in the next four weeks (95% range {ci(M['fc_lo'], M['fc_hi'], n)}) and a loss near {money(-M['fc_result'])}. Ten forecasting methods were compared on weeks they had not seen, and a simple 7-day average won. Charging ₹25 to everyone cuts the four-week loss to about {money(-M['fc_paid_result'])}.</p>
 {fig("Daily night orders and forecast", svg.forecast(h[CITIES].sum(axis=1).tolist(), list(zip(fc.orders, fc.lo80, fc.hi80, fc.lo95, fc.hi95)), [(3, "1 Oct"), (17, "15 Oct"), (34, "1 Nov"), (48, "15 Nov"), (64, "1 Dec"), (78, "15 Dec")], "Daily night orders with a four-week forecast"), "The vertical axis starts at 380. Eight weeks of history cannot show festivals or seasons.")}
 <p><b>Do night orders just replace day orders?</b> Seven comparisons found no clear sign of it. At worst {p1(M['displaced_worst'])} of night orders do, worth about {money(M['displaced_worst_rupees'])}.</p>

@@ -11,7 +11,7 @@ import pandas as pd
 from . import buyers, daytime, economics, experiment, forecast, habit, quality, warehouse
 from .config import CITIES, NIGHTS, OUT, ROOT
 from .formatting import count, inr, num, pct
-from .scenarios import PLAN_LEAKAGE, PLAN_STORES, simulate
+from .scenarios import PLAN_LEAKAGE, PLAN_STORES, plan_risk, simulate
 from .users import user_frame
 
 
@@ -143,6 +143,7 @@ def run():
     save("econ_density", dens)
     lad = economics.ladder(inp)
     save("scenario_ladder", lad)
+    save("plan_risk", plan_risk(inp))
     print(f"economics done {time.time() - start:.0f}s")
 
     daily = db.sql("SELECT dt, city, count(*) n FROM post WHERE band='Night' GROUP BY 1, 2").df().pivot(index="dt", columns="city", values="n").sort_index()[CITIES]

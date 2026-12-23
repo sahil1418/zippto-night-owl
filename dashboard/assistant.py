@@ -370,6 +370,19 @@ def _why():
                   "Free delivery adds to it by removing ₹25 from half the orders.", "contribution ledger per order", "econ_band, econ_breakeven", "Night · all 8 weeks")
 
 
+def _city_reason(city):
+    """Why one city loses money, from the published eight-week tables."""
+    M, b, d = metrics(), table("econ_breakeven").set_index("city").loc[city], table("econ_density").set_index("city").customers_per_store
+    text = f"Over all eight weeks its stores average {b.orders_per_store_night:.0f} orders a night and need {b.breakeven_orders:.0f} to cover store cost. "
+    if city in ("Gurugram", "Hyderabad"):
+        return text + f"The main reason is customers: {count(d[city])} per store against {count(d['Bengaluru'])} in Bengaluru, although each customer orders about as often."
+    return text + f"Free delivery is part of the gap: with ₹25 for everyone its modelled result is {money(M[f'paid_{city}'])}, against {money(M[f'actual_{city}'])} as run."
+
+
+def _why_city(cities):
+    return Answer(" ".join(f"**Why {c} loses money.** {_city_reason(c)}" for c in cities), "contribution ledger; customers ÷ night stores", "econ_breakeven, econ_density, metrics", "Night · all 8 weeks")
+
+
 def _definition(q):
     m = nl.metric(q)
     if re.search(r"\bnight\b", q) and m in ("", "orders"):
@@ -436,6 +449,9 @@ def ask(question, ctx=None):
     if (intent == "why" and met and dims and re.search(r"\bby\b", q)) or (intent == "stores" and store) or (intent == "habit" and met == "repeat_pct" and not re.search(r"habit|lasting|loyal", q)):
         intent = ""
 
+    if intent == "why" and not cities and re.search(r"\bwhich city\b", q) and met in ("", None, "cm", "cm_per_order"):
+        intent = ""                            # name the city first; the reason is added to that answer
+
     new = Context(intent or "metric", met, "", rank, sel, prev.fee, bool(re.search(r"\blos(e|es|ing)\b", q)))
     if intent == "fee":
         restore = re.search(r"(remov|stop|end|drop|scrap|cancel)\w*.*(free|waiver|promo)|restor", q)
@@ -450,6 +466,8 @@ def ask(question, ctx=None):
     direct = {"breakeven": lambda: _breakeven(sel), "conversion": _conversion, "waiver_cost": _waiver_cost, "lift": lambda: _lift(sel), "randomisation": _randomisation, "habit": _habit,
               "daytime": _daytime, "stores": lambda: _stores(sel), "late": lambda: _late(sel), "forecast": lambda: _forecast(sel), "recommend": lambda: _recommend(q), "quality": lambda: _quality(q),
               "why": _why, "definition": lambda: _definition(q), "help": _help}
+    if intent == "why" and sel.cities and cities and not store and band != "Day 04-24" and met in ("", None, "cm", "cm_per_order"):
+        return _why_city(sel.cities), new
     if intent in direct:
         return direct[intent](), new
 
@@ -472,4 +490,9 @@ def ask(question, ctx=None):
     if by == "city":
         sel = sel.but(store="")
     new.by, new.sel = by, sel
-    return (_sliced(q, met, by, sel, rank) if by else _single(met, sel)), new
+    if not by:
+        return _single(met, sel), new
+    a = _sliced(q, met, by, sel, rank)
+    if by == "city" and met in ("cm", "cm_per_order") and new.losing and rank != "low" and re.search(r"\bwhy\b|\breason", q) and sel == Selection(cities=sel.cities) and a.table is not None:
+        a.text += f" **Why:** {_city_reason(a.table.iloc[0, 0])}"
+    return a, new

@@ -20,7 +20,7 @@ Zippto opened night delivery (00:00 to 04:00) at 16 stores in four cities on 28 
 | **Free delivery cost more than it brought** | Orders per customer rose 14.9% (95% CI 10.0% to 19.7%). It needed 66% to pay for itself. Cost: ₹2.63 lakh |
 | **The 86% repeat rate is not a habit** | Steady customers ordering at random would repeat 83.1% of the time; paying customers actually repeat 83.3%. The offer's lift faded from 37% to 3.7% |
 | **Night orders do not replace day orders** | Seven comparisons, none showing clear displacement |
-| **The plan is modelled at about +₹87,868 per eight weeks** | Assumes the two cities lose 10% of their orders. It falls to +₹28,566 at 20%, and needs at least 83% of the closed stores' cost to stop |
+| **The plan is modelled at about +₹87,868 per eight weeks** | Assumes the two cities lose 10% of their orders. It falls to +₹28,566 at 20%, and needs at least 83% of the closed stores' cost to stop. If both go wrong it can still lose money, but it beats keeping all 16 stores in every case tested |
 
 The experiment result is firm. The store plan is a judgement, because no store was closed in the data. The report says so and sets a rule for stopping.
 

@@ -87,3 +87,20 @@ def test_fees_above_the_tested_range_carry_a_warning():
         assert "extrapolation" in ask(f"What if we charge ₹{fee}?")[0].text
     assert "extrapolation" not in ask("What if we charge ₹15?")[0].text
     assert not ask("What if we charge ₹80?")[0].ok                          # too far out to answer at all
+
+
+@pytest.mark.parametrize("q,parts", [
+    ("which city loses the most and why?", ["Gurugram", "−₹2.65 lakh", "Why:", "23 orders", "need 48", "1,882", "3,594"]),
+    ("Which city loses the most money at night, and what is the reason?", ["Gurugram", "Why:"]),
+    ("why does Hyderabad lose money?", ["Why Hyderabad", "23 orders", "need 46", "1,864"]),
+    ("why is Mumbai losing money", ["Why Mumbai", "40 orders", "need 48", "−₹6,086", "−₹84,422"]),
+])
+def test_why_a_city_loses_money(q, parts):
+    a = ask(q)[0]
+    assert a.ok and not [p for p in parts if p not in a.text], a.text
+
+
+def test_reason_is_not_added_where_it_does_not_apply():
+    assert "Why:" not in ask("Which city loses the most money at night?")[0].text
+    assert "Why:" not in ask("which city lost the most in week 3 and why?")[0].text          # the reason is measured over eight weeks
+    assert "customers: " not in ask("why does night delivery lose money?")[0].text

@@ -42,12 +42,12 @@ def page():
         ("Delivered orders", count(r.orders), f"{vs}: {count(other.orders)}"),
         ("GMV", money(r.gmv), f"net {money(r.net_gmv)}"),
         ("Average order value", inr(r.aov), f"{vs}: {inr(other.aov)}"),
-        ("CM per order", inr(r.cm_per_order), f"{vs}: {inr(other.cm_per_order)}"),
+        ("Contribution per order", inr(r.cm_per_order), f"{vs}: {inr(other.cm_per_order)}"),
         ("Repeat rate", pct(r.repeat_pct, 1), f"{count(r.buyers)} buyers"),
         ("On-time rate", pct(r.on_time_pct, 1), f"in 10 min: {pct(r.within_10_pct, 1)}"),
     ])
     kpis([
-        ("Total contribution", money(r.cm), "contribution margin (CM), all costs"),
+        ("Total contribution", money(r.cm), "profit or loss after all costs"),
         ("Before store cost", inr(r.unit_margin), "per order"),
         ("Store cost", inr(r.store_per_order), "per order"),
         ("Refund rate", pct(r.refund_pct), f"{vs}: {pct(other.refund_pct)}"),
@@ -73,7 +73,7 @@ def page():
     st.header("What the evidence says")
     a, b, c = st.columns(3, gap="large")
     a.markdown(f"**The CFO is right about the loss.** Only {M['nights_covering']:.0f}% of the 896 store-nights covered their ₹2,300 cost, and one store of 16 made money overall. "
-               f"Gurugram and Hyderabad cause {M['small_city_loss_share']:.0f}% of the loss.")
+               f"Gurugram and Hyderabad cause {M['small_city_loss_share']:.0f}% of the loss: each store there has about {count(round((M['density_Gurugram'] + M['density_Hyderabad']) / 2, -2))} customers and needs about {count(round(M['customers_needed'], -2))}.")
     b.markdown(f"**Growth is right that demand is real.** Daytime orders did not fall after launch, so night orders look additive. Free delivery added {M['lift']:.1f}% more orders per customer.")
     c.markdown(f"**But the offer did not build a habit.** It brought no measurable new buyers, its lift faded from {M['w1_lift']:.0f}% in week 1 until weeks 7 and 8 showed none we can detect, and the {M['repeat']:.0f}% repeat rate is what steady night customers would show anyway.")
 
@@ -85,7 +85,7 @@ def page():
     left, right = st.columns(2, gap="large")
     left.subheader("Risks")
     left.markdown(f"""- The two-store plan depends on keeping most orders. It breaks even at {M['spare_Gurugram']:.0f}% lost in Gurugram and {M['spare_Hyderabad']:.0f}% in Hyderabad.
-- The ₹2,300 may include rent or salaries that do not stop when a store closes at night. The plan needs at least {M['plan_avoidable_needed']:.0f}% of it to stop.
+- The ₹2,300 may include rent or salaries that do not stop when a store closes at night. The plan needs at least {M['plan_avoidable_needed']:.0f}% of it to stop. If both go wrong at once, see the combined table under Forecast & scenarios.
 - If refunded goods are written off and discounts are fully Zippto-funded, the night loss is {inr(-M['both_strict'])} per order, not {inr(-M['night_cm'])}.""")
     right.subheader("Opportunities")
     right.markdown(f"""- On-time delivery does not fall on busy nights, so fuller stores look feasible.

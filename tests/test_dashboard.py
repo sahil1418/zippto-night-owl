@@ -92,6 +92,25 @@ def test_empty_selection_does_not_divide_by_zero():
     assert not r.orders > 0 and pd.isna(r.cm_per_order) and pd.isna(r.repeat_pct)
 
 
+def test_combined_risk_table_by_hand():
+    """Both risks at once, recomputed from the inputs without the scenario model."""
+    r, i = table("plan_risk"), table("scenario_inputs").set_index("city")
+    earns, store = i.users * i.paid_orders_per_user * (i.paid_goods_margin + 25 - 58 - 7), 56 * 2300
+    small = ["Gurugram", "Hyderabad"]
+    rest = earns.drop(small).sum() - 8 * store
+    assert len(r) == 20 and not r.duplicated(["orders_lost", "cost_stops"]).any()
+    for x in r.itertuples():
+        kept = earns[small].sum() * (1 - x.orders_lost)
+        assert x.result == pytest.approx(rest + kept - 4 * store - 4 * store * (1 - x.cost_stops), abs=1)
+        assert x.four_stores == pytest.approx(rest + earns[small].sum() - 8 * store, abs=1)
+        assert x.both_closed == pytest.approx(rest - 8 * store * (1 - x.cost_stops), abs=1)
+        for share, target in ((x.needed_for_profit, 0), (x.needed_to_beat_four, x.four_stores)):
+            assert rest + kept - 4 * store - 4 * store * (1 - share) == pytest.approx(target, abs=1)
+    at = r.set_index(["orders_lost", "cost_stops"]).result
+    assert at[.1, 1.0] == pytest.approx(metrics()["plan_total"], abs=1) and at[.2, 1.0] == pytest.approx(metrics()["plan_stress"], abs=1)
+    assert (r.result > r.four_stores).all() and (r.result > 0).sum() == 11                            # the claims made in words
+
+
 def test_simulator_reproduces_published_scenarios():
     i, m = table("scenario_inputs"), metrics()
     assert simulate(i).result.sum() == pytest.approx(m["paid_total"], abs=1)
