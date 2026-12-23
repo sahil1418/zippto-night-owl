@@ -77,6 +77,17 @@ def page():
 
     note("Margin per order is before store cost. Needed is the orders per store-night that cover the store.")
 
+    st.header("If both plan risks happen together")
+    r = table("plan_risk")
+    g = r.pivot(index="orders_lost", columns="cost_stops", values="result")[[1.0, .9, .8, .7]]
+    g.insert(4, "need", 100 * r.groupby("orders_lost").needed_for_profit.first())
+    g = g.reset_index()
+    g["orders_lost"] *= 100
+    g.columns = ["Orders lost", "All store cost stops", "90% stops", "80% stops", "70% stops", "Needed to break even"]
+    frame(g, **{"Orders lost": "%0", "Needed to break even": "%0", **{c: "₹0" for c in g.columns[1:5]}})
+    note(f"Eight-week result of the recommended plan: ₹25 for everyone, two stores each in Gurugram and Hyderabad. All {len(r)} cases beat keeping four stores at ₹25 ({money(r.four_stores[0])}), but only {(r.result > 0).sum()} make a profit. "
+         "The ranges are assumptions; the data measures neither risk.")
+
     st.header("What moves the result most")
     d = table("econ_sensitivity")[["driver", "swing", "result_if_better", "result_if_worse"]].copy()
     d.columns = ["Driver", "Swing", "Result if better", "Result if worse"]

@@ -39,7 +39,7 @@ with st.sidebar:
     st.button("Reset filters", on_click=reset, width="stretch")
     st.caption("Filters drive Overview and Unit economics. Pages built on the experiment say so and keep the full population.")
     st.divider()
-    for label, name in [("Report (PDF)", "Night-Owl.pdf"), ("CFO memo (PDF)", "CFO-Memo.pdf")]:
+    for label, name in [("Report (PDF)", "Night-Owl-Submission.pdf"), ("Full analysis (PDF)", "Night-Owl.pdf"), ("CFO memo (PDF)", "CFO-Memo.pdf")]:
         if (ROOT / name).exists():
             st.download_button(label, (ROOT / name).read_bytes(), name, "application/pdf", width="stretch")
     st.markdown("[Source on GitHub](https://github.com/sahil1418/zippto-night-owl)")

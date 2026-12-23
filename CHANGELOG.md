@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2 · 24 December 2026
+
+- **Combined risk table:** the recommended plan when stores lose 0 to 20% of orders and only 70 to 100% of their cost stops. It beats keeping four stores in all 20 cases but makes a profit in 11. Shown in `Night-Owl-Submission.pdf` and on the dashboard's Forecast & scenarios page.
+- **First-time visitor test,** done by Claude, not yet by an outside user. It led to four fixes: Ask the data now explains why a city loses money; the Overview gives the reason beside the 84% figure; "CM per order" is now "Contribution per order"; the sidebar offers the submission report.
+
 ## 2.1 · 24 December 2026
 
 - **Ask the data** can use an optional AI model to reword questions its rules cannot read. The rules still calculate every answer. It needs a key in Streamlit secrets and works as before without one.

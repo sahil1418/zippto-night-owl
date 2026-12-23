@@ -188,7 +188,7 @@ The session time zone is `Asia/Kolkata`, so the first line adds 5 hours 30 minut
 > You may be right. I have no distance data. That is why the plan states how many orders it can afford to lose: about 11%.
 
 **Finance: "The ₹2,300 is mostly shared cost."**
-> Then the saving is smaller. The plan needs at least 83% of it to stop. It is the first thing I ask finance to confirm.
+> Then the saving is smaller. The plan needs at least 83% of it to stop. It is the first thing I ask finance to confirm. If the two cities also lose more orders than planned, the profit can disappear: 20% lost with 80% of cost stopping gives −₹74,474. That is still better than keeping four stores, at −₹3.68 lakh.
 
 **Data scientist: "Your forecast is just an average."**
 > Yes. It beat nine others on unseen data. There is no trend or weekday pattern for a complex model to use.
