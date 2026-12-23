@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -6,6 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 RAW = ROOT / "data" / "raw"
+os.environ["NIGHTOWL_AI"] = "off"          # tests never use a real key or the network
 
 
 def pytest_collection_modifyitems(items):

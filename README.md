@@ -32,7 +32,7 @@ Seven pages: overview, unit economics, experiment, customers, forecast and scena
 |---|---|
 | ![Experiment page: weekly lift and effect on each outcome](assets/experiment.png) | ![Forecast page: four-week forecast with ranges](assets/outlook.png) |
 
-**Ask the data** answers questions in plain English and handles follow-ups. It has no language model and needs no API key: each question is matched to a fixed calculation on published totals, and it declines anything it cannot calculate.
+**Ask the data** answers questions in plain English and handles follow-ups. Each question is matched to a fixed calculation on published totals, and it declines anything it cannot calculate. If the rules cannot read a question, an optional AI model may reword it; the rules still calculate the answer, so **no number ever comes from AI**. Without an API key it works on rules alone.
 
 ![Ask the data: a fee question answered with a caution about untested fees](assets/ask.png)
 
@@ -79,6 +79,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+**Optional AI reader.** Create `.streamlit/secrets.toml` (ignored by Git) with an OpenRouter or Groq key. On Streamlit Community Cloud, add the same line under Settings → Secrets.
+
+```toml
+AI_API_KEY = "your-key"
+```
+
+Calls are limited to 20 per visitor and 300 a day, and a repeated question is not sent twice. Questions the rules can already read are never sent.
+
 To rebuild every number, install the pipeline packages. The first run downloads the original data (checksum verified) into `data/`, which is never committed.
 
 ```sh
@@ -95,7 +103,7 @@ The pipeline takes about a minute and gives identical files each time. The full 
 - The SQL model is run on a tiny made-up dataset where each answer can be checked by hand, including midnight UTC and stores with no orders.
 - The 12 answers are recalculated from raw data in both SQL and pandas.
 - **All 11,340 combinations** of city, hour band, week range and group are compared with the raw orders.
-- The assistant is checked for right answers, refusals, follow-ups and strange input.
+- The assistant is checked for right answers, refusals, follow-ups and strange input, and its AI reader for bad replies, outages, spending limits and key safety.
 - Each dashboard page is loaded and its controls moved. The PDFs are checked against the same numbers.
 - The repository is scanned for customer ids, raw files and keys.
 
