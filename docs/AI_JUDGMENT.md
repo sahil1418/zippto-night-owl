@@ -9,7 +9,7 @@
 | Audit of the first version and the corrections below | Claude, working from Sahil's instructions |
 | Understanding, defending and owning the result | Sahil Kumar |
 
-The dashboard's assistant does **not** show AI-generated answers. Fixed rules match a question to a calculation. Only when the rules cannot read a question may an AI model (`openai/gpt-oss-120b`, through OpenRouter or Groq) reword it, and the rules then calculate the answer. The page shows the new wording, so a misreading is visible. A reworded question that adds a city or a number the visitor never mentioned is thrown away. A model that wrote the answers itself would sound more fluent but could state a wrong number with confidence, which is the wrong trade for a CFO.
+The dashboard's assistant does **not** show AI-generated answers. Fixed rules match a question to a calculation. Only when the rules cannot read a question may an AI model (`openai/gpt-oss-20b`, or the larger `openai/gpt-oss-120b` when that is busy, through OpenRouter or Groq) reword it, and the rules then calculate the answer. The page shows the new wording, so a misreading is visible. A reworded question that adds or drops a city, or adds a number, is thrown away. A model that wrote the answers itself would sound more fluent but could state a wrong number with confidence, which is the wrong trade for a CFO.
 
 ## Where AI helped
 

@@ -19,7 +19,7 @@ def model(monkeypatch):
     class Stub:
         reply, calls = None, 0
 
-        def __call__(self, who, question, previous):
+        def __call__(self, who, question, previous, model=""):
             self.calls += 1
             if isinstance(self.reply, Exception):
                 raise self.reply
@@ -86,6 +86,32 @@ def test_failure_falls_back_and_leaks_nothing(model, error, capsys):
     assert not a.ok and not read and FAKE not in capsys.readouterr().out + a.text
 
 
+def test_busy_model_hands_over_to_the_second(model, monkeypatch):
+    tried = []
+
+    def busy(who, question, previous, name):
+        tried.append(name)
+        if name == ai.MODELS[0]:
+            raise ai.urllib.error.HTTPError("u", 429, "busy", {}, None)
+        return '{"question": "Which city loses the most money at night?"}'
+    monkeypatch.setattr(ai, "call", busy)
+    assert ai.answer(VAGUE)[0].ok and tried == list(ai.MODELS)
+
+
+def test_hinglish_is_read_by_ai_first_and_falls_back_to_rules(model):
+    q = "kitne order chahiye store ko profit mein aane ke liye"
+    model.reply = {q: "What is the break-even order volume?"}
+    assert ai.answer(q)[2] == model.reply[q]
+    ai._shared.clear()
+    model.reply = OSError("down")
+    assert ai.answer(q)[0].text == ask(q)[0].text
+
+
+def test_a_dropped_city_is_rejected():
+    assert ai.accept('{"question": "On-time rate by city"}', "how tardy are they in Mumbai") is None
+    assert ai.accept('{"question": "What is the on-time rate in Mumbai?"}', "how tardy are they in bombay")
+
+
 def test_spending_is_capped(model, monkeypatch):
     monkeypatch.setattr(ai, "SESSION_LIMIT", 3)
     for i in range(6):
@@ -130,7 +156,7 @@ import json, os
 os.environ["NIGHTOWL_AI"] = ""
 from dashboard import interpreter as ai
 ai._setting = lambda n: {FAKE!r} if n == "AI_API_KEY" else ""
-ai.call = lambda who, q, p: json.dumps({{"question": "Which city loses the most money at night?"}})
+ai.call = lambda who, q, p, m="": json.dumps({{"question": "Which city loses the most money at night?"}})
 from dashboard.views import ask
 ask.page()"""
     monkeypatch.setenv("NIGHTOWL_AI", "")
