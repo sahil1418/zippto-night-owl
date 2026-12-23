@@ -57,7 +57,12 @@ DIMS = {
 ALIASES = {"bengaluru": "Bengaluru", "bangalore": "Bengaluru", "blr": "Bengaluru", "mumbai": "Mumbai", "bombay": "Mumbai",
            "gurugram": "Gurugram", "gurgaon": "Gurugram", "ggn": "Gurugram", "hyderabad": "Hyderabad", "hyd": "Hyderabad"}
 ELSEWHERE = (r"\b(delhi|noida|pune|chennai|kolkata|calcutta|ahmedabad|jaipur|lucknow|prayagraj|allahabad|kochi|indore|surat|chandigarh|goa|"
-             r"dubai|london|new york)\b")
+             r"nagpur|bhopal|patna|nashik|thane|navi mumbai|faridabad|ghaziabad|mysuru|mysore|mangaluru|mangalore|coimbatore|madurai|vizag|visakhapatnam|vijayawada|"
+             r"warangal|secunderabad|bhubaneswar|ranchi|raipur|guwahati|dehradun|amritsar|ludhiana|agra|varanasi|kanpur|meerut|vadodara|rajkot|jodhpur|udaipur|"
+             r"kota|gwalior|jabalpur|trivandrum|thiruvananthapuram|karnataka|maharashtra|telangana|haryana|punjab|kerala|gujarat|tamil nadu|"
+             r"dubai|singapore|london|new york)\b")
+NOT_PLACES = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "monday", "tuesday",
+              "wednesday", "thursday", "friday", "saturday", "sunday", "night", "day", "week", "weeks", "zippto", "free", "paid", "control", "india", "all", "both", "total", "each", "every", "the"}
 OUT_OF_DATA = [
     (r"competitor|blinkit|zepto|instamart|swiggy|zomato|dunzo|market share", "competitors"),
     (r"weather|\brain|temperature|festival|diwali", "weather or festivals"),
@@ -122,6 +127,14 @@ def clean(q):
 def cities(q):
     hits = sorted((m.start(), ALIASES[a]) for a in ALIASES for m in re.finditer(rf"\b{a}\b", q))
     return tuple(dict.fromkeys(c for _, c in hits))
+
+
+def unknown_place(question):
+    """A capitalised name after in, at, from or for that is not one of the four cities, such as 'in Shimla'."""
+    for w in re.findall(r"\b(?:in|at|from|for|near)\s+([A-Z][a-z]{2,})\b", question):
+        if w.lower() not in NOT_PLACES and not cities(clean(w)):
+            return w
+    return ""
 
 
 def weeks(q):

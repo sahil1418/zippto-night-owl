@@ -397,8 +397,9 @@ def ask(question, ctx=None):
     for rx, what in nl.OUT_OF_DATA:
         if re.search(rx, q):
             return unsupported(what), prev
-    if m := re.search(nl.ELSEWHERE, q):
-        return unsupported(f"{m[1].title()}; it covers Bengaluru, Mumbai, Gurugram and Hyderabad"), prev
+    m = re.search(nl.ELSEWHERE, q)
+    if place := m[1].title() if m else nl.unknown_place(question[:400]):
+        return unsupported(f"{place}; it covers Bengaluru, Mumbai, Gurugram and Hyderabad"), prev
     if re.search(r"\b(august|july|june|2025|before launch|pre-launch)\b", q):
         return unsupported("the weeks before launch in this view; it starts on 28 September 2026"), prev
 

@@ -29,6 +29,7 @@ The dashboard's assistant does **not** show AI-generated answers. Fixed rules ma
 | 6 | **Overclaimed headline.** "Stores are half empty" implied a capacity limit that the data does not contain. | Reading the claim against the evidence: only break-even is known. | It now says too few orders share each store's cost. |
 | 7 | **Hidden character in the PDFs.** An invisible symbol stopped amounts breaking across lines, but broke copied text. | An automated test could not find "−₹21.52" in the PDF text. | Replaced with a normal layout rule. |
 | 8 | **Unfair audit.** The first draft of [AUDIT.md](AUDIT.md) said the original memo was not one page and that closure savings were taken for granted. Both were false. | The draft was checked line by line against the original PDFs. | False findings removed, others softened, and the good parts of version 1 credited. |
+| 9 | **Unknown city ignored.** The assistant answered "how much did we make in Nagpur" with the total for all cities, because only some city names were on its refusal list. | Trying loosely worded and trap questions before adding the AI reader. | Longer list, plus a rule that declines any unfamiliar place name. |
 
 ## How to check it
 
