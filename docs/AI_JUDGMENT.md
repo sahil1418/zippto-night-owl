@@ -9,7 +9,7 @@
 | Audit of the first version and the corrections below | Claude, working from Sahil's instructions |
 | Understanding, defending and owning the result | Sahil Kumar |
 
-The dashboard's assistant is **not** AI-generated text. It matches a question to a fixed calculation and declines the rest. A language model would sound more fluent but could state a wrong number with confidence, which is the wrong trade for a CFO.
+The dashboard's assistant does **not** show AI-generated answers. Fixed rules match a question to a calculation. Only when the rules cannot read a question may an AI model (`openai/gpt-oss-20b`, or the larger `openai/gpt-oss-120b` when that is busy, through OpenRouter or Groq) reword it, and the rules then calculate the answer. The page shows the new wording, so a misreading is visible. A reworded question that adds or drops a city, or adds a number, is thrown away. A model that wrote the answers itself would sound more fluent but could state a wrong number with confidence, which is the wrong trade for a CFO.
 
 ## Where AI helped
 
@@ -29,6 +29,7 @@ The dashboard's assistant is **not** AI-generated text. It matches a question to
 | 6 | **Overclaimed headline.** "Stores are half empty" implied a capacity limit that the data does not contain. | Reading the claim against the evidence: only break-even is known. | It now says too few orders share each store's cost. |
 | 7 | **Hidden character in the PDFs.** An invisible symbol stopped amounts breaking across lines, but broke copied text. | An automated test could not find "−₹21.52" in the PDF text. | Replaced with a normal layout rule. |
 | 8 | **Unfair audit.** The first draft of [AUDIT.md](AUDIT.md) said the original memo was not one page and that closure savings were taken for granted. Both were false. | The draft was checked line by line against the original PDFs. | False findings removed, others softened, and the good parts of version 1 credited. |
+| 9 | **Unknown city ignored.** The assistant answered "how much did we make in Nagpur" with the total for all cities, because only some city names were on its refusal list. | Trying loosely worded and trap questions before adding the AI reader. | Longer list, plus a rule that declines any unfamiliar place name. |
 
 ## How to check it
 

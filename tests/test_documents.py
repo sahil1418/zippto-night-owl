@@ -59,7 +59,7 @@ def test_relative_links_resolve(name):
 
 def test_no_raw_rows_or_secrets_are_published():
     ids = re.compile(rb"\b(C\d{6}|O\d{7})\b")
-    secret = re.compile(rb"(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)")
+    secret = re.compile(rb"(sk-[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)")
     for f in tracked():
         assert not re.search(r"(^|/)(data|raw)/|secrets\.toml$|\.env$|(^|/)(customers|orders)\.csv$|\.parquet$|\.duckdb$", f), f
         b = (ROOT / f).read_bytes()

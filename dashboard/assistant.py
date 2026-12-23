@@ -1,7 +1,8 @@
 """Ask the Data: plain-English questions, answered by rules over published aggregates.
 
-No language model is involved. A question becomes a small structured request, and every number in
-the reply is computed from the same tables the charts use. A question that does not fit is
+No language model is used here. A question becomes a small structured request, and every number in
+the reply is computed from the same tables the charts use. interpreter.py can optionally ask a
+model to reword a question these rules could not read; the calculation still happens here. A question that does not fit is
 refused, with suggestions, instead of guessed at.
 """
 import re
@@ -50,6 +51,7 @@ class Answer:
     table: pd.DataFrame = None
     chart: dict = None                 # {"kind", "x", "y", "title"}
     ok: bool = True
+    understood: bool = True            # False when the rules could not read the question at all
 
 
 ALL_USERS = "All 42,000 assigned customers · eight weeks"
@@ -65,7 +67,7 @@ def _source(met):
 
 def unsupported(reason=None):
     lead = f"The dataset has nothing on {reason}. " if reason else "I could not match that to anything in the published data, so I will not guess. "
-    return Answer(lead + "Try one of these: " + "; ".join(f"“{s}”" for s in SUGGESTED[:3]) + ".", ok=False)
+    return Answer(lead + "Try one of these: " + "; ".join(f"“{s}”" for s in SUGGESTED[:3]) + ".", ok=False, understood=bool(reason))
 
 
 # ------------------------------------------------------------------ metrics by slice
@@ -395,8 +397,9 @@ def ask(question, ctx=None):
     for rx, what in nl.OUT_OF_DATA:
         if re.search(rx, q):
             return unsupported(what), prev
-    if m := re.search(nl.ELSEWHERE, q):
-        return unsupported(f"{m[1].title()}; it covers Bengaluru, Mumbai, Gurugram and Hyderabad"), prev
+    m = re.search(nl.ELSEWHERE, q)
+    if place := m[1].title() if m else nl.unknown_place(question[:400]):
+        return unsupported(f"{place}; it covers Bengaluru, Mumbai, Gurugram and Hyderabad"), prev
     if re.search(r"\b(august|july|june|2025|before launch|pre-launch)\b", q):
         return unsupported("the weeks before launch in this view; it starts on 28 September 2026"), prev
 

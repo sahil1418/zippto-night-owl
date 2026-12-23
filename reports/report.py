@@ -251,7 +251,7 @@ def roadmap():
 def ai():
     return f"""
 <h2>13. AI judgment and limitations</h2>
-<p><b>How AI was used.</b> I set the brief and the rules. Claude (Anthropic’s coding assistant) wrote most of the SQL, Python, tests, charts and first drafts, and ran the audit that produced this version. The dashboard’s “Ask the data” uses no language model: it matches a question to a fixed calculation or says it cannot answer, so it cannot invent a number.</p>
+<p><b>How AI was used.</b> I set the brief and the rules. Claude (Anthropic’s coding assistant) wrote most of the SQL, Python, tests, charts and first drafts, and ran the audit that produced this version. In the dashboard’s “Ask the data”, AI may only reword a question that fixed rules could not read. The rules calculate every answer, so AI cannot invent a number.</p>
 <p><b>How its work was checked.</b> All twelve answers were rebuilt in separate code. Each cleaning rule was switched off in turn to see what it changed. Statistical results were repeated with other methods. The PDFs, the dashboard and the assistant read the same output files, and tests compare them.</p>
 <div class="keep"><h3>Mistakes the AI made, and how they were caught</h3>
 {tab(["What went wrong", "How it was found", "What changed"], [

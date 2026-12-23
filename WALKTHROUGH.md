@@ -119,7 +119,7 @@ The average fee is ₹11.58, not ₹25, because about half the customers paid no
 | Keep customers who never ordered | They were randomised too | Lift becomes 12.97% and the comparison is no longer fair |
 | Use the simplest forecast | It won on unseen data | More complex and less accurate |
 | Two stores, not zero, in the two weak cities | Keeps the market and gives a real test | Closing gives +₹69,344 against +₹87,868 for the plan: close, so there is a stopping rule |
-| Assistant without a language model | It cannot invent a number | More fluent, but risky with money |
+| AI may reword a question but never answers it | It cannot invent a number | More fluent, but risky with money |
 
 ## The SQL explained
 
@@ -240,7 +240,7 @@ The session time zone is `Asia/Kolkata`, so the first line adds 5 hours 30 minut
 ### Tools and AI
 33. **How much did AI do?** Most of the code and first drafts. I set the brief and the rules. The README says so.
 34. **Tell me about a mistake it made.** It wrote that the lift "fell to roughly zero", from week 8 alone. Pooling weeks 5 to 8 gives +7.5%, clearly above zero. The claim was corrected.
-35. **Why is the assistant not a chatbot?** A wrong number said with confidence is worse than "I cannot answer that". It uses fixed calculations and cannot run SQL.
+35. **Does the assistant use AI?** Only to understand wording. Fixed rules read the question first. If they cannot, an AI model rewords it, the page shows the new wording, and the rules calculate the answer. So a number never comes from AI, and if the AI service is down the assistant still works. It cannot run SQL.
 36. **What would you do with more time?** Get delivery distances to choose which stores to keep, and confirm the ₹2,300 with finance. Both matter more than any further modelling.
 
 ---
