@@ -32,7 +32,7 @@ Seven pages: overview, unit economics, experiment, customers, forecast and scena
 |---|---|
 | ![Experiment page: weekly lift and effect on each outcome](assets/experiment.png) | ![Forecast page: four-week forecast with ranges](assets/outlook.png) |
 
-**Ask the data** answers questions in plain English and handles follow-ups. Each question is matched to a fixed calculation on published totals, and it declines anything it cannot calculate. If the rules cannot read a question, an optional AI model may reword it; the rules still calculate the answer, so **no number ever comes from AI**. Without an API key it works on rules alone.
+**Ask the data** answers questions in plain English and handles follow-ups. Each question is matched to a fixed calculation on published totals, and it declines anything it cannot calculate. If the rules cannot read a question or are unsure of it, an optional AI model may reword it; the rules still calculate the answer, so **no number ever comes from AI**. Without an API key it works on rules alone.
 
 ![Ask the data: a fee question answered with a caution about untested fees](assets/ask.png)
 
@@ -85,7 +85,7 @@ streamlit run app.py
 AI_API_KEY = "your-key"
 ```
 
-Calls are limited to 20 per visitor and 300 a day, and a repeated question is not sent twice. Questions the rules can already read are never sent.
+Calls are limited to 20 per visitor and 300 a day, and a repeated question is not sent twice. Questions the rules clearly understand are never sent.
 
 To rebuild every number, install the pipeline packages. The first run downloads the original data (checksum verified) into `data/`, which is never committed.
 
