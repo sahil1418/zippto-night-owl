@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from pypdf import PdfWriter
 
 import memo
 import report
@@ -42,6 +43,12 @@ def main():
         b.close()
     if pages(ROOT / "CFO-Memo.pdf") != 1:
         raise SystemExit("The memo must fit on one page")
+    full = PdfWriter()                                       # the report opens with the memo, so one link holds both
+    full.append(ROOT / "CFO-Memo.pdf", "CFO memo")
+    full.append(ROOT / "Night-Owl.pdf")
+    full.add_metadata({"/Title": "Zippto Night Owl: CFO memo and full report", "/Author": "Sahil Kumar"})
+    full.write(ROOT / "Night-Owl.pdf")
+    print(f"Night-Owl.pdf with the memo in front: {len(full.pages)} pages")
 
 
 if __name__ == "__main__":
