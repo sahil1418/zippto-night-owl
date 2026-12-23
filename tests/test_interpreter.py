@@ -107,6 +107,14 @@ def test_hinglish_is_read_by_ai_first_and_falls_back_to_rules(model):
     assert ai.answer(q)[0].text == ask(q)[0].text
 
 
+def test_ai_reads_first_when_rules_only_recognised_the_city(model):
+    q = "tell me how tardy the riders are in Mumbai"
+    model.reply = {q: "What is the on-time rate in Mumbai?"}
+    assert "On-time rate" in ai.answer(q)[0].text and model.calls == 1
+    from dashboard.assistant import SUGGESTED
+    assert not any(ai.unsure(s) for s in SUGGESTED) and not ai.unsure("and what about Mumbai then please")
+
+
 def test_a_dropped_city_is_rejected():
     assert ai.accept('{"question": "On-time rate by city"}', "how tardy are they in Mumbai") is None
     assert ai.accept('{"question": "What is the on-time rate in Mumbai?"}', "how tardy are they in bombay")

@@ -1,7 +1,7 @@
 """Optional AI reader for "Ask the data".
 
-The rules in assistant.py always go first. Only when they cannot read a question is it sent to a
-language model, which may do one thing: reword it into a question the rules can read. The rules
+The rules in assistant.py always go first. Only when they cannot read a question, or recognise no
+topic in it, is it sent to a language model, which may do one thing: reword it into a question the rules can read. The rules
 then calculate the answer, so no figure on the page ever comes from the model.
 
 Without a key, or if anything goes wrong, the assistant behaves exactly as it does without AI.
@@ -19,7 +19,7 @@ from collections import OrderedDict
 import streamlit as st
 
 from . import language as nl
-from .assistant import SUGGESTED, ask
+from .assistant import FOLLOW, SUGGESTED, ask
 
 MODELS = ("openai/gpt-oss-20b", "openai/gpt-oss-120b")      # the smaller one read casual wording better; the other steps in when it is busy
 PROVIDERS = {                                        # key prefix -> name, address
@@ -160,10 +160,17 @@ def reword(question, previous=""):
     return new
 
 
+def unsure(question):
+    """True when the rules can answer but may have missed the meaning: Hindi, or a sentence whose topic they did not recognise."""
+    q = nl.clean(question[:400])
+    guessed = not nl.intent(q) and not nl.metric(q) and len(q.split()) > 4 and not FOLLOW.match(q)
+    return bool(guessed or HINGLISH.search(question))
+
+
 def answer(question, ctx=None, previous=""):
-    """(Answer, Context, reworded question or ""). Rules first; AI only if they could not read it."""
+    """(Answer, Context, reworded question or ""). Rules first; AI only if they could not read it or are unsure."""
     a, new = ask(question, ctx)
-    if a.understood and not (a.ok and HINGLISH.search(question)):
+    if a.understood and not (a.ok and unsure(question)):
         return a, new, ""
     if text := reword(question, previous):
         b, after = ask(text, ctx)

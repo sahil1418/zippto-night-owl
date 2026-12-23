@@ -40,7 +40,7 @@ def page():
     header("Ask the data", "Type a question in plain English. Follow-ups such as “and in Mumbai?” keep the earlier filters.")
     ai = provider()
     note("Every number is calculated by fixed rules from published totals, never written by AI. "
-         + (f"If the rules cannot read your question, an AI model rewords it through {ai[0]}, so please leave out personal details. " if ai else "")
+         + (f"If the rules are unsure what you mean, an AI model rewords it through {ai[0]}, so please leave out personal details. " if ai else "")
          + "The sidebar filters do not apply here; name the city, week, hour or group in your question.")
     st.session_state.setdefault("chat", [])
     st.session_state.setdefault("chat_ctx", Context())
