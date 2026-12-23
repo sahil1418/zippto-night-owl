@@ -38,6 +38,8 @@ def test_memo_is_one_page_with_the_computed_numbers():
 
 def test_report_has_every_section_and_the_computed_numbers():
     r, t = read("Night-Owl.pdf")
+    assert "End free night delivery" in r.pages[0].extract_text() and "Three pieces of evidence" in r.pages[0].extract_text()      # the CFO memo
+    assert "1. Executive decision" in r.pages[1].extract_text()
     assert 8 <= len(r.pages) <= 16 and all(len(p.extract_text()) > 400 for p in r.pages)
     for h in ["Executive decision", "Business problem", "Data quality audit", "Core business metrics", "Unit economics", "City and store profitability", "Experiment", "Novelty or habit", "replace day orders", "Four-week forecast", "Scenarios", "Recommendations and roadmap", "AI judgment and limitations", "Appendix"]:
         assert h in t, h

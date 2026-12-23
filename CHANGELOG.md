@@ -4,6 +4,7 @@
 
 - **Ask the data** can use an optional AI model to reword questions its rules cannot read. The rules still calculate every answer. It needs a key in Streamlit secrets and works as before without one.
 - **Fixed:** a question about a city outside the data, such as Nagpur, returned the total for all cities. It is now declined.
+- `Night-Owl.pdf` opens with the one-page CFO memo again, so one link holds both. `CFO-Memo.pdf` is still available on its own.
 - Limits on calls, a memory of repeated questions, and tests for bad replies, outages and key safety.
 
 ## 2.0 · 22 December 2026
