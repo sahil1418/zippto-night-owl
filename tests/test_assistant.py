@@ -28,6 +28,7 @@ def night(**kw):
     ("margin per order for the free delivery group in Gurgaon", [inr(night(cities=("Gurugram",), arms=("free_delivery",)).cm_per_order)]),
     ("what is the average basket for the control group", ["₹474.54"]),
     ("profit of SHYD02", [inr(night(store="SHYD02").cm_per_order)]),
+    ("tell me how tardy the riders are in Mumbai", ["On-time rate"]),
     ("hyderbad on time rate", ["80.08%", "15 minutes"]),
     ("should we expand to more cities", ["Not yet", "3,200 customers"]),
     ("how many duplicates did you remove", ["3,702", "1,133", "2,569"])])

@@ -25,7 +25,7 @@ METRICS = [
     Metric("repeat_pct", "Repeat rate", pct, r"repeat|re-?order|come back|came back|returning", True, "buyers with 2+ orders ÷ buyers with 1+"),
     Metric("refund_pct", "Refund rate", pct, r"refund", False, "refunded GMV ÷ GMV, dated by the original order"),
     Metric("within_10_pct", "Delivered within 10 minutes", pct, r"(within|in|under) (10|ten) min", True, "orders delivered in 10 minutes or less ÷ orders"),
-    Metric("on_time_pct", "On-time rate", pct, r"on[- ]?time|late deliver|punctual|\bsla\b|promised|delays?\b", True,
+    Metric("on_time_pct", "On-time rate", pct, r"on[- ]?time|late deliver|punctual|\bsla\b|promised|delays?\b|\btard\w*|\bslow\w*|how (fast|quick)", True,
            "orders within promised minutes ÷ orders (15 min at night, 10 by day)"),
     Metric("net_gmv", "Net GMV", money, r"net (gmv|sales|revenue)", True, "GMV − refunds"),
     Metric("unit_margin", "Contribution per order before store cost", inr,
