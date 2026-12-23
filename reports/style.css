@@ -28,6 +28,7 @@ figure { margin: 5pt 0 7pt; break-inside: avoid; } figcaption { font-weight: 650
 .keep { break-inside: avoid; } .page { break-before: page; }
 pre { font: 400 7.6pt/1.35 Consolas, "DejaVu Sans Mono", monospace; background: #F5F7F9; padding: 5pt 7pt; margin: 2pt 0 5pt; white-space: pre-wrap; border-radius: 2pt; }
 .qa { break-inside: avoid; margin-bottom: 7pt; font-size: 9.3pt; } .qa p { margin: 0 0 2pt; }
+.ask { break-inside: avoid; margin: 9pt 0 10pt; } .ask h3 { margin: 0 0 1pt; } .ask .no { display: inline-block; min-width: 26pt; color: #2A6CC4; font-weight: 700; } .ask .ans { font-size: 13pt; font-weight: 650; margin: 0 0 3pt; } .ask p { margin-bottom: 3pt; }
 .contents { columns: 2; font-size: 9.3pt; column-gap: 20pt; margin: 0; padding-left: 14pt; }
 .memo { font-size: 9.9pt; line-height: 1.38; } .memo h1 { font-size: 18.5pt; margin-bottom: 4pt; } .memo h2 { font-size: 11.6pt; margin: 8.5pt 0 2.5pt; } .memo p { margin-bottom: 4pt; } .memo li { margin-bottom: 1.6pt; } .memo ol, .memo ul { margin-bottom: 3pt; }
 .memo table { font-size: 9pt; margin: 2pt 0 3pt; } .memo td { padding-top: 2pt; padding-bottom: 2pt; } .memo .meta { color: #5A6876; font-size: 9.2pt; border-bottom: .5pt solid #D9DFE6; padding-bottom: 5pt; margin-bottom: 7pt; }

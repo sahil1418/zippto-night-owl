@@ -2,8 +2,8 @@
 
 **Should Zippto expand night delivery? Not yet.** Charge ₹25 on every night order, run two night stores instead of four in Gurugram and in Hyderabad, and open no new city until the current ones cover their stores.
 
-| [**Open the live dashboard**](https://zippto-night-owl-sahil1418.streamlit.app/) | [**Read the report**, CFO memo included (PDF)](Night-Owl.pdf) | [**One-page CFO memo** (PDF)](CFO-Memo.pdf) | [**12 answers with SQL**](ANSWERS.md) |
-|---|---|---|---|
+| [**Open the live dashboard**](https://zippto-night-owl-sahil1418.streamlit.app/) | [**Read the report**: CFO memo and the 12 questions (PDF)](Night-Owl-Submission.pdf) | [**Full analysis** (PDF)](Night-Owl.pdf) | [**One-page CFO memo** (PDF)](CFO-Memo.pdf) | [**12 answers with SQL**](ANSWERS.md) |
+|---|---|---|---|---|
 
 ![Dashboard overview: recommendation, key figures and city results](assets/overview.png)
 

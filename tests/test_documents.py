@@ -47,8 +47,37 @@ def test_report_has_every_section_and_the_computed_numbers():
         assert v in t, v
 
 
+def test_submission_report_follows_the_checklist():
+    """Memo on exactly one page, all twelve questions, and each query as it stands in the repository."""
+    import csv as c
+    r, t = read("Night-Owl-Submission.pdf")
+    one, two = r.pages[0].extract_text(), r.pages[1].extract_text()
+    assert "Three pieces of evidence" in one and "What would change this advice" in one and "Next steps" not in two and "twelve business questions" in two
+    sql = (ROOT / "sql" / "answers.sql").read_text(encoding="utf-8")
+    flat, squash = re.sub(r"\s+", "", t), lambda s: re.sub(r"\s+", "", s)
+    for a in c.DictReader(open(ROOT / "outputs" / "answers.csv", encoding="utf-8")):
+        assert f"Q{a['number']}" in t and squash(a["question"]) in flat, a["number"]
+        assert all(flat.count(squash(p)) >= 2 for p in a["answer"].split("; ")), a["number"]        # in the table and beside its query
+        assert squash(a["sql"]) in flat and squash(a["sql"]) in squash(sql), a["number"]
+
+
+@pytest.mark.raw
+def test_queries_run_on_raw_data_give_the_numbers_in_both_reports(db):
+    from nightowl import warehouse
+    res = {k: d for k, _, _, d in warehouse.answers(db)}
+    shown = [f"{int(res[1].iloc[0, 0]):,}", *[f"{x.city} ₹{x.net_gmv:,.2f}" for x in res[2].itertuples()], f"{res[3].iloc[0, 0]:.2f}%", f"{res[8].iloc[0, 0]:.2f}%", f"{int(res[10].iloc[0, 0]):,}", f"{int(res[11].iloc[0, 0]):,}",
+             f"{res[12].free_delivery[0]:.6f}", f"{res[12].control[0]:.6f}", f"{res[12].lift_pct[0]:.2f}%", f"Hyderabad −₹{-res[7].iloc[0, 1]:.2f}"]
+    for k, f in ((4, "{} ₹{:.2f}"), (5, "{} {:.2f}%"), (9, "{} {:.2f}%")):
+        shown += [f.format(*x) for x in res[k].itertuples(index=False)]
+    shown += [inr(float(v)) for v in res[6].iloc[:, 1]]
+    assert len(shown) == 21
+    for name in ("Night-Owl-Submission.pdf", "Night-Owl.pdf"):
+        t = read(name)[1]
+        assert not [s for s in shown if s not in t], name
+
+
 def test_public_links_kept():
-    for f in ["Night-Owl.pdf", "CFO-Memo.pdf", "ANSWERS.md", "app.py", "requirements.txt", "README.md"]:
+    for f in ["Night-Owl-Submission.pdf", "Night-Owl.pdf", "CFO-Memo.pdf", "ANSWERS.md", "app.py", "requirements.txt", "README.md"]:
         assert (ROOT / f).is_file(), f
 
 
