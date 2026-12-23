@@ -72,7 +72,7 @@ def test_model_is_not_called_when_rules_can_answer_or_refuse(model):
 def test_bad_replies_never_reach_the_page_as_text(model, reply):
     model.reply = reply
     a, _, read = ai.answer(VAGUE)
-    assert "99 crore" not in a.text and "ninety" not in a.text
+    assert "crore" not in a.text + read and "ninety" not in a.text + read
     if a.ok:
         assert a.text == ask(read)[0].text                            # whatever is shown was calculated by the rules
     else:
@@ -134,6 +134,7 @@ ai.call = lambda who, q, p: json.dumps({{"question": "Which city loses the most 
 from dashboard.views import ask
 ask.page()"""
     monkeypatch.setenv("NIGHTOWL_AI", "")
+    ai._shared.clear()                                                # other tests may have asked the same thing
     import importlib
     try:
         a = AppTest.from_string(src, default_timeout=60).run()

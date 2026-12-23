@@ -27,7 +27,7 @@ PROVIDERS = {                                        # key prefix -> name, addre
 }
 SESSION_LIMIT, DAILY_LIMIT, TIMEOUT = 20, 300, 12    # the dashboard is public, so spending is capped
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "fifteen": 15,
-                "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "half": 2, "first": 1, "last": 8, "final": 8, "opening": 1}
+                "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1e3, "lakh": 1e5, "million": 1e6, "crore": 1e7, "half": 2, "first": 1, "last": 8, "final": 8, "opening": 1}
 
 PROMPT = """You reword questions for a small analytics tool about Zippto, a grocery delivery company that tested night delivery (00:00 to 04:00) for eight weeks, weeks 1 to 8, in Bengaluru, Mumbai, Gurugram and Hyderabad. Half the customers got free night delivery, the other half paid ₹25.
 
