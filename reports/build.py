@@ -10,6 +10,7 @@ from pypdf import PdfWriter
 
 import memo
 import report
+import submission
 from common import ROOT, page
 
 FOOT = '<div style="font:8px Segoe UI,sans-serif;color:#5A6876;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>{}</span><span class="pageNumber"></span></div>'
@@ -33,7 +34,8 @@ def main():
         b = browser(pw)
         for name, title, html, cls, foot in [
             ("Night-Owl.pdf", "Zippto Night Owl: what the night launch data says", report.body(), "", "Zippto Night Owl · Sahil Kumar"),
-            ("CFO-Memo.pdf", "Memo: Night Owl decision", memo.body(), "memo", "")]:
+            ("CFO-Memo.pdf", "Memo: Night Owl decision", memo.body(), "memo", ""),
+            ("Night-Owl-Submission.pdf", "Zippto Night Owl: CFO memo and the twelve business questions", submission.body(), "", "Zippto Night Owl · Sahil Kumar")]:
             pg = b.new_page()
             pg.set_content(page(title, html, cls), wait_until="load")
             pg.evaluate("document.fonts.ready")
