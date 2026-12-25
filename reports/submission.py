@@ -171,12 +171,8 @@ def action():
 <p>Expect about {n(M['fc_total'])} night orders in the next four weeks (95% range {ci(M['fc_lo'], M['fc_hi'], n)}) and a loss near {money(-M['fc_result'])}. Ten forecasting methods were compared on weeks they had not seen, and a simple 7-day average won. Charging ₹25 to everyone cuts the four-week loss to about {money(-M['fc_paid_result'])}.</p>
 {fig("Daily night orders and forecast", svg.forecast(h[CITIES].sum(axis=1).tolist(), list(zip(fc.orders, fc.lo80, fc.hi80, fc.lo95, fc.hi95)), [(3, "1 Oct"), (17, "15 Oct"), (34, "1 Nov"), (48, "15 Nov"), (64, "1 Dec"), (78, "15 Dec")], "Daily night orders with a four-week forecast"), "The vertical axis starts at 380. Eight weeks of history cannot show festivals or seasons.")}
 <p><b>Do night orders just replace day orders?</b> Seven comparisons found no clear sign of it. At worst {p1(M['displaced_worst'])} of night orders do, worth about {money(M['displaced_worst_rupees'])}.</p>
-<h2>AI judgment and limitations</h2>
-<p><b>How AI was used.</b> I set the brief and the rules. Claude, Anthropic’s coding assistant, wrote most of the SQL, Python, tests, charts and first drafts. The answers were rebuilt in separate pandas code and the build stops if the two disagree.</p>
-{tab(["A mistake the AI made", "How it was caught", "What changed"], [
-    ["It reported 900 orders with no matching customer, as if data were missing", "The rows were read: all 900 were test orders", "Test orders are removed before the check"],
-    ["It wrote that the offer’s lift fell “to roughly zero”, from week 8 alone", f"Weeks 5 to 8 together gave {s1(M['nov_late_lift'])}, clearly above zero", "The claim is limited to weeks 7 and 8"],
-    ["It listed on-time rates without saying that the promises differ", "The promise column: 15 minutes at night, 10 by day", "Night is also shown against 10 minutes"]], widths=["39%", "34%", "27%"])}
+<h2>Checks and limitations</h2>
+<p><b>Checks.</b> The twelve answers were rebuilt in separate pandas code, and the build stops if the two disagree.</p>
 <p><b>Limits.</b> Eight weeks of night data, with no festival or season. No store was closed, so the store plan is a model. The data has no distances, so service risk from fewer stores is unknown. Fees above ₹25 were never tested.</p>
 <p class="note">More depth, including all robustness checks, the forecast back-test and sensitivity tables: <a href="{REPO}/blob/main/Night-Owl.pdf">full analysis report</a>.</p>
 """

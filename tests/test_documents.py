@@ -41,7 +41,7 @@ def test_report_has_every_section_and_the_computed_numbers():
     assert "End free night delivery" in r.pages[0].extract_text() and "Three pieces of evidence" in r.pages[0].extract_text()      # the CFO memo
     assert "1. Executive decision" in r.pages[1].extract_text()
     assert 8 <= len(r.pages) <= 16 and all(len(p.extract_text()) > 400 for p in r.pages)
-    for h in ["Executive decision", "Business problem", "Data quality audit", "Core business metrics", "Unit economics", "City and store profitability", "Experiment", "Novelty or habit", "replace day orders", "Four-week forecast", "Scenarios", "Recommendations and roadmap", "AI judgment and limitations", "Appendix"]:
+    for h in ["Executive decision", "Business problem", "Data quality audit", "Core business metrics", "Unit economics", "City and store profitability", "Experiment", "Novelty or habit", "replace day orders", "Four-week forecast", "Scenarios", "Recommendations and roadmap", "Checks and limitations", "Appendix"]:
         assert h in t, h
     for v in [inr(M["night_cm"]), inr(M["day_cm"]), pct(M["repeat"]), pct(M["lift"], 1), count(M["delivered"]), inr(M["paid_unit"]), money(M["closed_two_total"]), money(M["fc_paid_result"]), pct(M["displaced_worst"], 1), "0.746706", "0.650129"]:
         assert v in t, v
