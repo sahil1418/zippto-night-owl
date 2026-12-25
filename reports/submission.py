@@ -68,9 +68,9 @@ def buildup():
     h = out("econ_hour").set_index("hr").cm_per_order
     night = [h[i] for i in range(4)]
     assert max(night) < 0 and (c.cm_per_order["Night"] < 0).all()
-    return f"""<p><b>Are night orders margin-positive? No.</b> They earn money before store cost and lose it after, in every city and in every hour from 00:00 to 03:59 ({inr(max(night))} to {inr(min(night))} per order). The cost sheet gives no store cost for the day, so the day figure is not a like-for-like comparison.</p>
+    return f"""<p><b>Are night orders margin-positive? No.</b> They earn money before store cost and lose it after, in every city and in every hour from 00:00 to 03:59 ({inr(max(night))} to {inr(min(night))} per order).</p>
 <div class="two"><div class="keep"><h3>From GMV to margin, per order</h3>{tab(["", "Night", "Day"], rows, right=(1, 2), hi=len(rows) - 1)}</div>
-<div class="keep"><h3>Margin per order by city and hour band</h3>{tab(["City", "Night 00-04", "Day"], city, right=(1, 2), hi=len(city) - 1)}</div></div>"""
+<div class="keep"><h3>Margin per order by city and hour band</h3>{tab(["City", "Night 00-04", "Day"], city, right=(1, 2), hi=len(city) - 1)}<p class="note">The cost sheet gives no store cost for the day, so the day figure is not a like-for-like comparison.</p></div></div>"""
 
 
 def balance():
