@@ -4,6 +4,7 @@ import gzip
 import re
 import subprocess
 
+import pandas as pd
 import pytest
 from conftest import ROOT
 from pypdf import PdfReader
@@ -41,7 +42,7 @@ def test_report_has_every_section_and_the_computed_numbers():
     assert "End free night delivery" in r.pages[0].extract_text() and "Three pieces of evidence" in r.pages[0].extract_text()      # the CFO memo
     assert "1. Executive decision" in r.pages[1].extract_text()
     assert 8 <= len(r.pages) <= 16 and all(len(p.extract_text()) > 400 for p in r.pages)
-    for h in ["Executive decision", "Business problem", "Data quality audit", "Core business metrics", "Unit economics", "City and store profitability", "Experiment", "Novelty or habit", "replace day orders", "Four-week forecast", "Scenarios", "Recommendations and roadmap", "Checks and limitations", "Appendix"]:
+    for h in ["Executive decision", "Business problem", "Data quality audit", "Core business metrics", "Unit economics", "City and store profitability", "Experiment", "Novelty or habit", "replace day orders", "Four-week forecast", "Scenarios", "Recommendations and roadmap", "AI judgment and limitations", "Appendix"]:
         assert h in t, h
     for v in [inr(M["night_cm"]), inr(M["day_cm"]), pct(M["repeat"]), pct(M["lift"], 1), count(M["delivered"]), inr(M["paid_unit"]), money(M["closed_two_total"]), money(M["fc_paid_result"]), pct(M["displaced_worst"], 1), "0.746706", "0.650129"]:
         assert v in t, v
@@ -59,6 +60,20 @@ def test_submission_report_follows_the_checklist():
         assert f"Q{a['number']}" in t and squash(a["question"]) in flat, a["number"]
         assert all(flat.count(squash(p)) >= 2 for p in a["answer"].split("; ")), a["number"]        # in the table and beside its query
         assert squash(a["sql"]) in flat and squash(a["sql"]) in squash(sql), a["number"]
+
+
+def test_submission_report_covers_every_mandatory_item():
+    """M1 to M7 and the bonus items of the brief, all in the one document that is submitted."""
+    t = re.sub(r"\s+", " ", read("Night-Owl-Submission.pdf")[1])
+    b, q = pd.read_csv(ROOT / "outputs" / "econ_city_band.csv"), pd.read_csv(ROOT / "outputs" / "dq_audit.csv").set_index("issue")
+    need = dict(
+        M1=["Every issue found", "Before → after", *[count(int(q.rows_affected[i])).replace("1,02,", "102,") for i in ("Mixed UTC and IST timestamps", "City spelling variants", "Duplicates, hidden by format", "Test orders", "Cancelled orders", "Refund rows")]],
+        M2=["Are night orders margin-positive? No.", "From GMV to margin", "Net revenue", *[inr(v) for v in b.cm_per_order]],
+        M4=["Was the split random?", "Placed a night order", "Night orders per buyer", "Night average order value", "Night contribution per order", "95% interval", "by week", "Could this result be wrong?"],
+        M6=["Decision.", "Three pieces of evidence", "Risks"],
+        M7=["Where AI helped.", "How it was checked.", "Where it was wrong.", "A mistake the AI made"],
+        bonus=["Do night users order more during the day too?", "Daily night orders and forecast", "Ask the data."])
+    assert not {k: miss for k, v in need.items() if (miss := [x for x in v if x not in t])}
 
 
 @pytest.mark.raw

@@ -67,7 +67,7 @@ src/nightowl/          analysis: quality, experiment, habit, economics, daytime,
 outputs/               every published number, as CSV and metrics.json
 reports/               source of the two PDFs
 tests/                 automated checks
-docs/                  audit, data quality log
+docs/                  audit, data quality log, AI judgment
 ```
 
 ## Run it
@@ -115,8 +115,10 @@ The pipeline takes about a minute and gives identical files each time. The full 
 - Only ₹0 and ₹25 were tested. Results above ₹25 are extrapolation and labelled as such.
 - Every customer could order at night, so the experiment measures the fee, not the value of opening at night.
 
-## More
+## Use of AI
 
-[interview walkthrough](WALKTHROUGH.md) · [audit of version 1](docs/AUDIT.md) · [changelog](CHANGELOG.md)
+Claude, Anthropic's coding assistant, wrote most of the code and first drafts, and carried out the audit behind this version, under my direction. [docs/AI_JUDGMENT.md](docs/AI_JUDGMENT.md) lists what was delegated, how it was checked, and the mistakes it made.
+
+More: [interview walkthrough](WALKTHROUGH.md) · [audit of version 1](docs/AUDIT.md) · [changelog](CHANGELOG.md)
 
 Sahil Kumar, IIIT Allahabad. The bundled font, Source Sans, is by Adobe under the [SIL Open Font License](https://openfontlicense.org/).
