@@ -238,7 +238,7 @@ The session time zone is `Asia/Kolkata`, so the first line adds 5 hours 30 minut
 32. **How good is the range?** On past data it contained the truth 97% of the time over 7 days and 88% over 28, but there were only 8 overlapping 28-day tests.
 
 ### Tools and AI
-33. **How much did AI do?** Most of the code and first drafts. I set the brief and the rules. The README says so.
+33. **How much did AI do?** Most of the code and first drafts. I set the brief and the rules. The report says so.
 34. **Tell me about a mistake it made.** It wrote that the lift "fell to roughly zero", from week 8 alone. Pooling weeks 5 to 8 gives +7.5%, clearly above zero. The claim was corrected.
 35. **Does the assistant use AI?** Only to understand wording. Fixed rules read the question first. If they cannot, an AI model rewords it, the page shows the new wording, and the rules calculate the answer. So a number never comes from AI, and if the AI service is down the assistant still works. It cannot run SQL.
 36. **What would you do with more time?** Get delivery distances to choose which stores to keep, and confirm the ₹2,300 with finance. Both matter more than any further modelling.
