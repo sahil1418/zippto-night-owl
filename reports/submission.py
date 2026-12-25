@@ -46,6 +46,47 @@ def glance():
 """
 
 
+def issues(a):
+    """M1: every issue found, the rows it touched, the count before and after, and the fix."""
+    pick = ["Mixed UTC and IST timestamps", "City spelling variants", "Duplicates, byte-identical", "Duplicates, hidden by format", "Test orders", "Cancelled orders", "Refund rows", "Refunds dated after the order", "Two different promises", "Extreme baskets"]
+    v = lambda x: n(int(x)) if str(x).isdigit() else x
+    rows = [[f"<b>{i}</b>", a.detection[i], n(a.rows_affected[i]), f"{v(a.before[i])} → {v(a.after[i])}", a.resolution[i]] for i in pick]
+    return f"""<h3>Every issue found, in the order it was fixed</h3>
+{tab(["Issue", "How it was found", "Rows", "Before → after", "Fix"], rows, right=(2,), widths=["21%", "29%", "9%", "18%", "23%"])}
+<p class="note">Where the count does not change, rows were corrected or explained, not removed. The other {len(a) - len(pick)} checks, such as orphan refunds, unknown stores and conflicting copies, found nothing to fix.</p>"""
+
+
+def buildup():
+    """M2: GMV to contribution for each hour band, then contribution per order by band and city."""
+    b, c = out("econ_band").set_index("band"), out("econ_city_band").set_index(["band", "city"])
+    per = lambda f: [f(b.loc[k]) / b.orders[k] for k in ("Night", "Day")]
+    line = lambda name, f, **k: [name, *[inr(x, **k) for x in per(f)]]
+    rows = [line("GMV", lambda r: r.gmv), line("less discount", lambda r: -r.discount), line("less cost of goods (78%)", lambda r: r.goods_margin - (r.gmv - r.discount)), line("plus delivery fee", lambda r: r.fee, sign=True),
+            [f"<b>{x}</b>" for x in line("Net revenue", lambda r: r.net_revenue)], line("less rider", lambda r: -r.rider), line("less packaging", lambda r: -r.packaging), line("less night store cost", lambda r: -r.store_cost),
+            line("Contribution per order", lambda r: r.cm)]
+    city = [[x, inr(c.cm_per_order["Night", x]), inr(c.cm_per_order["Day", x])] for x in CITIES] + [["All cities", inr(b.cm_per_order["Night"]), inr(b.cm_per_order["Day"])]]
+    h = out("econ_hour").set_index("hr").cm_per_order
+    night = [h[i] for i in range(4)]
+    assert max(night) < 0 and (c.cm_per_order["Night"] < 0).all()
+    return f"""<p><b>Are night orders margin-positive? No.</b> They earn money before store cost and lose it after, in every city and in every hour from 00:00 to 03:59 ({inr(max(night))} to {inr(min(night))} per order). The cost sheet gives no store cost for the day, so the day figure is not a like-for-like comparison.</p>
+<div class="two"><div class="keep"><h3>From GMV to margin, per order</h3>{tab(["", "Night", "Day"], rows, right=(1, 2), hi=len(rows) - 1)}</div>
+<div class="keep"><h3>Margin per order by city and hour band</h3>{tab(["City", "Night 00-04", "Day"], city, right=(1, 2), hi=len(city) - 1)}</div></div>"""
+
+
+def balance():
+    """M4: was the split random?"""
+    b = out("exp_balance").set_index("check")
+    r = lambda k: R.pval(b.p[k])
+    return f"""<div class="keep"><h3>Was the split random?</h3>
+{tab(["Check", "Paid ₹25", "Free", "p"], [
+    ["Customers assigned", n(M["users_control"]), n(M["users_free"]), r("Sample ratio (50:50)")],
+    ["City mix", "", "", r("City mix")],
+    ["Orders per customer before launch", num(b.control["Pre-launch orders per user"], 3), num(b.treatment["Pre-launch orders per user"], 3), r("Pre-launch orders per user")],
+    ["Average order value before launch", inr(b.control["Pre-launch AOV"]), inr(b.treatment["Pre-launch AOV"]), r("Pre-launch AOV")],
+    ["Account age, days", num(b.control["Account age in days"], 1), num(b.treatment["Account age in days"], 1), r("Account age in days")]], right=(1, 2, 3), widths=["46%", "18%", "18%", "18%"])}
+<p class="note">Mostly yes. Account age differs by three days, which is tiny (standardised gap {abs(M['tenure_smd']):.3f}; 0.1 is the usual limit), and adjusting for it leaves the result unchanged. With several checks, one low p-value is not surprising (p = {M['tenure_p_holm']:.3f} after correction).</p></div>"""
+
+
 def data():
     a, f = out("dq_audit").set_index("issue"), out("dq_funnel").set_index("step")
     c = out("dq_counterfactual").set_index("scenario")
@@ -61,6 +102,7 @@ def data():
 {q(1, f"{n(M['raw_rows'])} raw rows, less {n(M['dup_rows'])} duplicates, {n(f.removed['Without test orders'])} test orders, {n(f.removed['Without cancellations'])} cancellations and {n(f.removed['Delivered orders'])} refund rows. Refunds are attached to the order they belong to, not counted as orders.")}
 {q(10, f"{n(r('Duplicates, byte-identical'))} are exact copies. The other {n(r('Duplicates, hidden by format'))} look different because one copy is in UTC or spells the city another way. They are found only if times and city names are fixed first.")}
 {q(11, f"An older system, <code>legacy_pos</code>, stamps UTC while the app stamps Indian time. Read as Indian time, {n(M['utc_flips'])} rows would land in the wrong part of the day. The evidence that they are UTC: before launch, when night delivery did not exist, 3,438 orders would appear between midnight and 4 am. After converting there are none.")}
+{issues(a)}
 <div class="keep"><h3>What wrong cleaning would have done</h3>
 {tab(["Mistake", "Figure", "Would show", "Correct"], [list(x) for x in show], right=(2, 3), widths=["46%", "20%", "17%", "17%"])}
 <p class="note">{len(a)} checks were run in all. The full log is in <a href="{REPO}/blob/main/docs/DATA_QUALITY.md">docs/DATA_QUALITY.md</a>.</p></div>
@@ -99,6 +141,7 @@ def money_section():
 <h2>Does night delivery make money?</h2>
 {q(6, f"Contribution is 22% of (GMV − discount) + delivery fee − rider − ₹7 packaging − store cost. All 896 store-nights (16 stores × 56 nights) are charged ₹2,300, busy or quiet. The query divides total by orders, so a night without orders would still add its cost.")}
 {fig("Where the money goes on an average night order", svg.waterfall(steps, "Night contribution per order"), f"The order itself earns {inr(M['night_unit'])}. The store share turns it into a loss. In total, night lost {money(-M['night_total'])} in eight weeks.")}
+{buildup()}
 {q(7, f"Gurugram is close at {inr(be.cm_per_order['Gurugram'])}. Together the two cities cause {M['small_city_loss_share']:.0f}% of the loss.")}
 <div class="keep"><h3>Why those two cities</h3>
 {tab(["City", "Per order", "Eight-week result", "Orders per store-night", "Needed", "Customers per store", "Paid orders per customer"], rows, right=(1, 2, 3, 4, 5, 6))}
@@ -113,22 +156,23 @@ def customers():
     w = out("exp_weekly")
     e = out("exp_effects").set_index("key")
     f = {"₹": inr, "%": pct, "orders": lambda v, sign=False: num(v, 3, sign)}
-    pick = ["orders_user", "conversion", "night_cm_user", "total_cm_user", "day_orders_user"]
+    pick = ["conversion", "orders_user", "orders_buyer", "aov", "night_cm_order", "night_cm_user", "total_cm_user"]
     rows = []
     for k in pick:
         r = e.loc[k]
         g = f[r.unit]
         d_ = (lambda v, sign=False: num(v, 2, sign) + " pts") if r.unit == "%" else g
-        rows.append([r.label, g(r.control), g(r.treatment), d_(r["diff"], sign=True), ci(r.lo, r.hi, d_), R.pval(r.p_adj)])
+        rows.append([r.label + ("\u00a0*" if r.family == "conditional" else ""), g(r.control), g(r.treatment), d_(r["diff"], sign=True), ci(r.lo, r.hi, d_), R.pval(r.p_adj)])
     return f"""
 <h2>Do customers come back out of habit?</h2>
 {q(8, f"{n(M['night_buyers'])} people bought at night. The rate is high, but it does not show a growing habit. Steady customers ordering at random would repeat {p1(M['no_habit_control'])} of the time in the paid group; the real figure is {p1(M['actual_repeat_control'])}.")}
 {fig("Paid buyers by number of night orders, against a model with no habit", svg.habit([(str(int(r.orders)) if r.orders < 10 else "10+", 100 * r.actual, 100 * r.expected) for r in d.itertuples()], "Night orders per paid buyer against a no-habit model", w=660, h=170), "If a habit were forming, the bars on the right would stand above the black marks. They do not.")}
 <h2>Did free delivery work?</h2>
 {q(12, f"Everyone assigned is counted, including the 79% who never ordered at night, because dropping them would undo the randomisation. The 95% interval for the lift is {ci(M['lift_lo'], M['lift_hi'], p1)}.")}
-<div class="keep"><h3>What the offer changed</h3>
+{balance()}
+<div class="keep"><h3>What the offer changed: conversion, frequency, AOV and margin</h3>
 {tab(["Outcome", "Paid ₹25", "Free", "Change", "95% interval", "p"], rows, right=(1, 2, 3, 5), widths=["36%", "12%", "12%", "12%", "19%", "9%"])}
-<p class="note">Contribution is before store cost. p-values are adjusted for testing several outcomes.</p></div>
+<p class="note">Contribution is before store cost, which the offer cannot change. p-values are adjusted for testing several outcomes. * These rows compare only people who ordered, so they describe the change and do not prove its cause.</p></div>
 <p><b>It raised orders and lost money.</b> The offer gave up {money(M['waiver_fees'])} in fees and cost {money(-M['waiver_total'])} after counting the extra orders (95% CI {ci(-M['waiver_total_hi'], -M['waiver_total_lo'], money)}). It needed {M['breakeven_lift']:.0f}% more orders to pay for itself. The extra orders came from people already buying at night; no increase in new buyers was detected.</p>
 {fig("Extra night orders per customer from free delivery, by week", svg.lift([(r.week, 100 * r.lift, 100 * r.lo, 100 * r.hi) for r in w.itertuples()], "Weekly lift with 95% intervals"), f"Weeks 1 to 4 averaged {s1(M['nov_early_lift'])}, weeks 5 to 8 {s1(M['nov_late_lift'])}. Weeks 7 and 8 together, {s1(M['nov_last2_lift'])}, cannot be told apart from zero.")}
 <div class="keep"><h3>Could this result be wrong?</h3>
@@ -148,14 +192,14 @@ def risk():
     rows = [[f"{100 * x:.0f}% of orders lost", *[inr(g[a][x], 0) for a in (1.0, .9, .8, .7)], f"{100 * need[x]:.0f}%"] for x in g.index]
     if not (r.result > r.four_stores).all():
         raise SystemExit("The text says the plan beats four stores in every case; it no longer does")
-    return f"""<div class="keep page"><h2 style="margin-top:0">What if both risks happen together?</h2>
+    return f"""<div class="keep"><h2>What if both risks happen together?</h2>
 {tab(["Eight-week result of the plan", "All store cost stops", "90% stops", "80% stops", "70% stops", "Needed to break even"], rows, right=(1, 2, 3, 4, 5), hi=2, widths=["25%", "17%", "13%", "13%", "13%", "19%"])}
 <p><b>The saving is safer than the profit.</b> All {len(r)} cases beat keeping four stores at ₹25 ({money(r.four_stores[0])}), but only {(r.result > 0).sum()} make a profit. The ranges are assumptions, not measurements.</p></div>"""
 
 
 def action():
     lad = out("scenario_ladder").set_index("option")
-    h, fc = out("daily_night_orders"), out("fc_daily")
+    h, fc, d = out("daily_night_orders"), out("fc_daily"), out("daytime").set_index("method").loc["Raw comparison after launch"]
     keep = ["As run: half free, 16 stores", "Free for everyone, 16 stores", "₹25 for everyone, 16 stores", "₹25, two stores each in Gurugram and Hyderabad, 10% of their orders lost", "Same plan, 20% of their orders lost", "₹25, night closed in Gurugram and Hyderabad"]
     rows = [[k, n(lad.orders[k]), lad.stores[k], money(lad.result[k]), lad.basis[k]] for k in keep]
     return f"""
@@ -170,9 +214,20 @@ def action():
 <h2>What happens next if nothing changes?</h2>
 <p>Expect about {n(M['fc_total'])} night orders in the next four weeks (95% range {ci(M['fc_lo'], M['fc_hi'], n)}) and a loss near {money(-M['fc_result'])}. Ten forecasting methods were compared on weeks they had not seen, and a simple 7-day average won. Charging ₹25 to everyone cuts the four-week loss to about {money(-M['fc_paid_result'])}.</p>
 {fig("Daily night orders and forecast", svg.forecast(h[CITIES].sum(axis=1).tolist(), list(zip(fc.orders, fc.lo80, fc.hi80, fc.lo95, fc.hi95)), [(3, "1 Oct"), (17, "15 Oct"), (34, "1 Nov"), (48, "15 Nov"), (64, "1 Dec"), (78, "15 Dec")], "Daily night orders with a four-week forecast"), "The vertical axis starts at 380. Eight weeks of history cannot show festivals or seasons.")}
-<p><b>Do night orders just replace day orders?</b> Seven comparisons found no clear sign of it. At worst {p1(M['displaced_worst'])} of night orders do, worth about {money(M['displaced_worst_rupees'])}.</p>
-<h2>Checks and limitations</h2>
-<p><b>Checks.</b> The twelve answers were rebuilt in separate pandas code, and the build stops if the two disagree.</p>
+<h2>Do night users order more during the day too?</h2>
+<p><b>No, not detectably.</b> Night buyers and other customers place about the same number of day orders (difference {num(d.estimate, 3, True)} per customer, 95% interval {num(d.lo, 3)} to {num(d.hi, 3)}, p = {d.p:.2f}). Night orders do not clearly replace day orders either, in seven comparisons. At worst {p1(M['displaced_worst'])} of night orders do, worth about {money(M['displaced_worst_rupees'])}.</p>
+<p><b>Ask the data.</b> The dashboard has a <a href="{LIVE}ask">chat</a> that answers plain-English questions, such as “which city loses the most and why?”. Fixed rules calculate every number. AI may only reword a question the rules cannot read.</p>
+<h2 class="page" style="margin-top:0">AI judgment and limitations</h2>
+<p><b>Where AI helped.</b> I set the brief and the rules. Claude, Anthropic’s coding assistant, wrote most of the SQL, Python, tests, charts and first drafts. It was most useful for writing each calculation twice and for trying many variations quickly.</p>
+<p><b>How it was checked.</b> The answers were rebuilt in separate pandas code, and the build stops if the two disagree. Each cleaning rule was switched off in turn to see what it changed, and five methods were compared for the experiment.</p>
+<p><b>Where it was wrong.</b> Five examples; <a href="{REPO}/blob/main/docs/AI_JUDGMENT.md">docs/AI_JUDGMENT.md</a> lists all nine.</p>
+{tab(["A mistake the AI made", "How it was caught", "What changed"], [
+    ["It reported 900 orders with no matching customer, as if data were missing", "The rows were read: all 900 were test orders", "Test orders are removed before the check"],
+    ["It wrote that the offer’s lift fell “to roughly zero”, from week 8 alone", f"Weeks 5 to 8 together gave {s1(M['nov_late_lift'])}, clearly above zero", "The claim is limited to weeks 7 and 8"],
+    ["It listed on-time rates without saying that the promises differ", "The promise column: 15 minutes at night, 10 by day", "Night is also shown against 10 minutes"],
+    ["It assumed that refunds booked late were hiding night refunds", "Running it that way gave a higher night rate, 3.71%, not a lower one", "The explanation was reversed"],
+    ["It chose a 14-day average for the forecast before testing it", "The back-test preferred 7 days, and actual results missed its range too often", "Method and range now come from the back-test"]], widths=["39%", "34%", "27%"])}
+<p><b>What AI could not decide.</b> Whether ₹2,300 really stops when a store closes, whether two stores can serve a city’s streets, and how much loss is acceptable while testing. The data does not hold those answers, so they are listed as risks.</p>
 <p><b>Limits.</b> Eight weeks of night data, with no festival or season. No store was closed, so the store plan is a model. The data has no distances, so service risk from fewer stores is unknown. Fees above ₹25 were never tested.</p>
 <p class="note">More depth, including all robustness checks, the forecast back-test and sensitivity tables: <a href="{REPO}/blob/main/Night-Owl.pdf">full analysis report</a>.</p>
 """

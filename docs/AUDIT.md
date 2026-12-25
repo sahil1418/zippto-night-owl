@@ -32,4 +32,4 @@ The gaps were in how some numbers were described, how much evidence stood behind
 - **The balance check is not perfect.** Account age differs slightly between groups (p = 0.009 alone, 0.080 after correction). Adjusting for it leaves the result unchanged.
 - **Riders may be shared.** Extra free orders could slow paying customers' deliveries. On-time rates are equal in both groups, but that does not rule it out.
 - **Eight weeks is short.** The forecast has never seen a festival or a season.
-- **The checks are not independent reviews.** SQL and pandas were written separately but from the same reading of the brief, so a shared misreading is possible.
+- **The checks share an author.** SQL and pandas were written separately but by the same AI assistant, so a shared misreading of the brief is possible.

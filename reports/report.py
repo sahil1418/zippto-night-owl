@@ -248,11 +248,19 @@ def roadmap():
 """
 
 
-def limits():
+def ai():
     return f"""
-<h2>13. Checks and limitations</h2>
-<p><b>How the results were checked.</b> All twelve answers were rebuilt in separate code. Each cleaning rule was switched off in turn to see what it changed. Statistical results were repeated with other methods. The PDFs, the dashboard and the assistant read the same output files, and tests compare them.</p>
-<div class="two"><div><h3>What the data cannot decide</h3><p> Whether ₹2,300 is truly avoidable, whether two stores can serve a city’s streets, and how much loss is acceptable while testing are management questions. The data does not hold the answers.</p></div>
+<h2>13. AI judgment and limitations</h2>
+<p><b>How AI was used.</b> I set the brief and the rules. Claude (Anthropic’s coding assistant) wrote most of the SQL, Python, tests, charts and first drafts, and ran the audit that produced this version. In the dashboard’s “Ask the data”, AI may only reword a question that fixed rules could not read. The rules calculate every answer, so AI cannot invent a number.</p>
+<p><b>How its work was checked.</b> All twelve answers were rebuilt in separate code. Each cleaning rule was switched off in turn to see what it changed. Statistical results were repeated with other methods. The PDFs, the dashboard and the assistant read the same output files, and tests compare them.</p>
+<div class="keep"><h3>Mistakes the AI made, and how they were caught</h3>
+{tab(["What went wrong", "How it was found", "What changed"], [
+    ["An integrity check reported 900 orders with no matching customer, as if data were missing", "Looking at the rows: all 900 were test orders", "Test orders are removed before the check"],
+    ["The first memo said the offer’s lift fell “to roughly zero”, based on week 8", f"Pooling weeks 5 to 8 gave {s1(M['nov_late_lift'])}, with an interval above zero", "The claim is now limited to weeks 7 and 8"],
+    ["It listed 80% on-time at night and 67% by day without saying the promises differ", "Reading the promise column: 15 minutes at night, 10 by day", "Both are also shown on a 10-minute basis"],
+    ["In this audit it assumed that late refund rows hid night refunds", "Running it that way gave 3.71%, not a lower figure. Evening orders’ refunds land after midnight", "The explanation was reversed"],
+    ["It chose a 14-day average for the forecast before testing, with ranges that were too narrow", "The back-test preferred 7 days, and the ranges missed too often", "Method and ranges now come from the back-test"]], widths=["37%", "35%", "28%"])}</div>
+<div class="two"><div><h3>What AI could not decide</h3><p> Whether ₹2,300 is truly avoidable, whether two stores can serve a city’s streets, and how much loss is acceptable while testing are management questions. The data does not hold the answers.</p></div>
 <div><h3>Main limitations</h3>
 <ul>
 <li>Eight weeks of night data; no season or festival.</li>
@@ -274,4 +282,4 @@ def appendix():
 
 
 def body():
-    return decision() + problem() + quality() + core() + economics() + cities() + experiment() + habit() + daytime() + forecast() + scenarios() + roadmap() + limits() + appendix()
+    return decision() + problem() + quality() + core() + economics() + cities() + experiment() + habit() + daytime() + forecast() + scenarios() + roadmap() + ai() + appendix()

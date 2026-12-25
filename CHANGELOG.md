@@ -1,9 +1,13 @@
 # Changelog
 
+## 2.3 · 25 December 2026
+
+- `Night-Owl-Submission.pdf` now covers every mandatory item in the brief by itself: the full data-issue table with counts before and after, the build-up from GMV to margin, margin by city and hour band, randomisation checks, frequency, AOV and margin effects, a direct answer on daytime ordering, and AI judgment. A test checks that none goes missing.
+
 ## 2.2 · 24 December 2026
 
 - **Combined risk table:** the recommended plan when stores lose 0 to 20% of orders and only 70 to 100% of their cost stops. It beats keeping four stores in all 20 cases but makes a profit in 11. Shown in `Night-Owl-Submission.pdf` and on the dashboard's Forecast & scenarios page.
-- **First-time visitor pass,** not yet by an outside user. It led to four fixes: Ask the data now explains why a city loses money; the Overview gives the reason beside the 84% figure; "CM per order" is now "Contribution per order"; the sidebar offers the submission report.
+- **First-time visitor test,** done by Claude, not yet by an outside user. It led to four fixes: Ask the data now explains why a city loses money; the Overview gives the reason beside the 84% figure; "CM per order" is now "Contribution per order"; the sidebar offers the submission report.
 
 ## 2.1 · 24 December 2026
 
