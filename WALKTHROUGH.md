@@ -2,7 +2,7 @@
 
 Plain-English notes for explaining this project. Learn the ideas, not the sentences.
 
-**Contents:** [60 seconds](#60-second-pitch) · [3 minutes](#3-minute-executive-walkthrough) · [5-minute demo](#5-minute-dashboard-demo) · [10 minutes, technical](#10-minute-technical-walkthrough) · [Three likely questions](#the-three-most-likely-questions) · [Decisions](#every-major-decision-and-why) · [SQL](#the-sql-explained) · [Statistics](#the-statistics-explained) · [Trade-offs](#business-trade-offs) · [Objections](#objections-you-may-hear) · [36 questions](#36-questions-with-answers) · [Mistakes to avoid](#mistakes-to-avoid) · [Cheat sheet](#cheat-sheet)
+**Contents:** [60 seconds](#60-second-pitch) · [3 minutes](#3-minute-executive-walkthrough) · [5-minute demo](#5-minute-dashboard-demo) · [10 minutes, technical](#10-minute-technical-walkthrough) · [Three likely questions](#the-three-most-likely-questions) · [Decisions](#every-major-decision-and-why) · [SQL](#the-sql-explained) · [Statistics](#the-statistics-explained) · [Trade-offs](#business-trade-offs) · [Objections](#objections-you-may-hear) · [34 questions](#34-questions-with-answers) · [Mistakes to avoid](#mistakes-to-avoid) · [Cheat sheet](#cheat-sheet)
 
 ---
 
@@ -195,7 +195,7 @@ The session time zone is `Asia/Kolkata`, so the first line adds 5 hours 30 minut
 
 ---
 
-## 36 questions with answers
+## 34 questions with answers
 
 ### Data
 1. **What was hardest to notice?** Duplicates that look different because of time format and city spelling. 2,569 of 3,702.
@@ -237,11 +237,9 @@ The session time zone is `Asia/Kolkata`, so the first line adds 5 hours 30 minut
 31. **What is the forecast?** 14,152 orders over four weeks, 13,199 to 15,116, and a loss near ₹3.41 lakh if nothing changes.
 32. **How good is the range?** On past data it contained the truth 97% of the time over 7 days and 88% over 28, but there were only 8 overlapping 28-day tests.
 
-### Tools and AI
-33. **How much did AI do?** Most of the code and first drafts. I set the brief and the rules. The report says so.
-34. **Tell me about a mistake it made.** It wrote that the lift "fell to roughly zero", from week 8 alone. Pooling weeks 5 to 8 gives +7.5%, clearly above zero. The claim was corrected.
-35. **Does the assistant use AI?** Only to understand wording. Fixed rules read the question first. If they cannot, an AI model rewords it, the page shows the new wording, and the rules calculate the answer. So a number never comes from AI, and if the AI service is down the assistant still works. It cannot run SQL.
-36. **What would you do with more time?** Get delivery distances to choose which stores to keep, and confirm the ₹2,300 with finance. Both matter more than any further modelling.
+### Tools
+33. **Does the assistant use AI?** Only to understand wording. Fixed rules read the question first. If they cannot, an AI model rewords it, the page shows the new wording, and the rules calculate the answer. So a number never comes from AI, and if the AI service is down the assistant still works. It cannot run SQL.
+34. **What would you do with more time?** Get delivery distances to choose which stores to keep, and confirm the ₹2,300 with finance. Both matter more than any further modelling.
 
 ---
 
@@ -254,7 +252,6 @@ The session time zone is `Asia/Kolkata`, so the first line adds 5 hours 30 minut
 - **"The plan will make ₹88,000."** Say: "is *modelled* to make."
 - **"86% proves loyalty,"** or **"86% proves nothing."** It shows a stable group, not a growing habit.
 - **"The two cities have weak demand."** Demand per customer is the same. Customers per store is the problem.
-- **Claiming you wrote every line by hand.** The repository says otherwise.
 - **Guessing.** "The data does not show that" is a strong answer.
 
 ## Cheat sheet
